@@ -1,0 +1,504 @@
+/* تنسيقات صفحة الملف الشخصي */
+.profile-main {
+    padding: 100px 0 40px;
+    min-height: 100vh;
+    background-color: var(--light-color);
+}
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+/* الشريط الجانبي */
+.profile-sidebar {
+    position: sticky;
+    top: 120px;
+}
+
+.profile-card {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 24px;
+    text-align: center;
+    box-shadow: var(--box-shadow);
+    margin-bottom: 20px;
+}
+
+.profile-avatar {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 16px;
+}
+
+.avatar-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--gray-light);
+}
+
+.avatar-edit-btn {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    width: 36px;
+    height: 36px;
+    background: var(--primary-color);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.avatar-edit-btn:hover {
+    background: var(--secondary-color);
+    transform: scale(1.1);
+}
+
+.profile-name {
+    font-size: 1.4rem;
+    color: var(--dark-color);
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+.profile-email {
+    color: var(--gray-dark);
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+.profile-stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 16px;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-value {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--gray-dark);
+}
+
+/* التنقل في الملف الشخصي */
+.profile-nav {
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    text-decoration: none;
+    color: var(--dark-color);
+    border-right: 3px solid transparent;
+    transition: var(--transition);
+    border-bottom: 1px solid var(--gray-light);
+}
+
+.nav-item:last-child {
+    border-bottom: none;
+}
+
+.nav-item:hover {
+    background: rgba(46, 91, 255, 0.05);
+    color: var(--primary-color);
+}
+
+.nav-item.active {
+    background: linear-gradient(135deg, rgba(46, 91, 255, 0.1), rgba(140, 84, 255, 0.1));
+    color: var(--primary-color);
+    border-right-color: var(--primary-color);
+}
+
+.nav-item i {
+    font-size: 1.1rem;
+    width: 20px;
+    text-align: center;
+}
+
+/* المحتوى الرئيسي */
+.profile-content {
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+}
+
+.tab-content {
+    display: none;
+    padding: 0;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.content-header {
+    padding: 24px 24px 16px;
+    border-bottom: 1px solid var(--gray-light);
+}
+
+.content-header h2 {
+    font-size: 1.5rem;
+    color: var(--dark-color);
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+.content-header p {
+    color: var(--gray-dark);
+    font-size: 0.95rem;
+}
+
+/* النماذج */
+.profile-form,
+.notifications-settings,
+.preferences-settings {
+    padding: 24px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--dark-color);
+    font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid var(--gray-light);
+    border-radius: var(--border-radius);
+    font-family: var(--font-primary);
+    font-size: 0.95rem;
+    transition: var(--transition);
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(46, 91, 255, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* قوة كلمة المرور */
+.password-strength {
+    margin: 20px 0;
+    padding: 16px;
+    background: rgba(248, 249, 250, 0.8);
+    border-radius: var(--border-radius);
+}
+
+.strength-label {
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    color: var(--dark-color);
+}
+
+.strength-meter {
+    height: 6px;
+    background: var(--gray-light);
+    border-radius: 3px;
+    margin-bottom: 8px;
+    overflow: hidden;
+}
+
+.strength-bar {
+    height: 100%;
+    width: 20%;
+    background: var(--danger-color);
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+.strength-text {
+    font-size: 0.85rem;
+    color: var(--gray-dark);
+}
+
+/* التبديلات */
+.feature-item,
+.notification-item,
+.preference-item {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--gray-light);
+}
+
+.feature-item:last-child,
+.notification-item:last-child,
+.preference-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.feature-toggle,
+.notification-toggle,
+.preference-toggle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    margin-bottom: 6px;
+}
+
+.feature-toggle input,
+.notification-toggle input,
+.preference-toggle input {
+    display: none;
+}
+
+.toggle-slider {
+    width: 50px;
+    height: 26px;
+    background: var(--gray-light);
+    border-radius: 13px;
+    position: relative;
+    transition: var(--transition);
+}
+
+.toggle-slider::before {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    top: 3px;
+    right: 3px;
+    transition: var(--transition);
+}
+
+.feature-toggle input:checked + .toggle-slider,
+.notification-toggle input:checked + .toggle-slider,
+.preference-toggle input:checked + .toggle-slider {
+    background: var(--primary-color);
+}
+
+.feature-toggle input:checked + .toggle-slider::before,
+.notification-toggle input:checked + .toggle-slider::before,
+.preference-toggle input:checked + .toggle-slider::before {
+    transform: translateX(-24px);
+}
+
+.feature-toggle span,
+.notification-toggle span,
+.preference-toggle span {
+    font-weight: 500;
+    color: var(--dark-color);
+}
+
+.feature-description,
+.notification-description,
+.preference-description {
+    font-size: 0.85rem;
+    color: var(--gray-dark);
+    margin-right: 62px;
+    line-height: 1.4;
+}
+
+/* الفئات */
+.notification-category,
+.preference-category {
+    margin-bottom: 32px;
+}
+
+.notification-category h3,
+.preference-category h3 {
+    font-size: 1.2rem;
+    color: var(--dark-color);
+    margin-bottom: 16px;
+    font-weight: 600;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gray-light);
+}
+
+/* العمال المفضلون */
+.preferred-workers-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.worker-tag {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(46, 91, 255, 0.1);
+    color: var(--primary-color);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.remove-worker {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    cursor: pointer;
+    padding: 2px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    font-size: 0.7rem;
+    transition: var(--transition);
+}
+
+.remove-worker:hover {
+    background: rgba(255, 59, 48, 0.2);
+    color: var(--danger-color);
+}
+
+.btn-small {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+}
+
+/* تحميل الصورة */
+.avatar-upload {
+    text-align: center;
+}
+
+.upload-preview {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid var(--gray-light);
+}
+
+#avatarPreview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.upload-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+/* الوضع الليلي لصفحة الملف الشخصي */
+body.dark-mode .profile-main {
+    background-color: #121212;
+}
+
+body.dark-mode .profile-card,
+body.dark-mode .profile-nav,
+body.dark-mode .profile-content {
+    background: #2d2d2d;
+}
+
+body.dark-mode .profile-name {
+    color: #f0f0f0;
+}
+
+body.dark-mode .nav-item {
+    color: #f0f0f0;
+    border-bottom-color: #3d3d3d;
+}
+
+body.dark-mode .nav-item:hover {
+    background: rgba(46, 91, 255, 0.1);
+}
+
+body.dark-mode .content-header {
+    border-bottom-color: #3d3d3d;
+}
+
+body.dark-mode .content-header h2 {
+    color: #f0f0f0;
+}
+
+body.dark-mode .form-group label {
+    color: #f0f0f0;
+}
+
+body.dark-mode .form-group input,
+body.dark-mode .form-group select,
+body.dark-mode .form-group textarea {
+    background: #3d3d3d;
+    border-color: #4d4d4d;
+    color: #f0f0f0;
+}
+
+body.dark-mode .password-strength {
+    background: #3d3d3d;
+}
+
+body.dark-mode .strength-label {
+    color: #f0f0f0;
+}
+
+body.dark-mode .feature-toggle span,
+body.dark-mode .notification-toggle span,
+body.dark-mode .preference-toggle span {
+    color: #f0f0f0;
+}
+
+body.dark-mode .notification-category h3,
+body.dark-mode .preference-category h3 {
+    color: #f0f0f0;
+    border-bottom-color: #3d3d3d;
+}
+
+body.dark-mode .feature-item,
+body.dark-mode .notification-item,
+body.dark-mode .preference-item {
+    border-bottom-color: #3d3d3d;
+}

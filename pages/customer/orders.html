@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طلباتي - منصة إتقان</title>
+    <link rel="stylesheet" href="css/customer.css">
+    <link rel="stylesheet" href="css/customer-responsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- رأس الصفحة -->
+    <header class="client-header">
+        <div class="client-container">
+            <div class="logo-section">
+                <img src="../../img/etqan-logo.png" alt="شعار إتقان" class="logo">
+                <h1 class="site-name">إتقان</h1>
+            </div>
+            <nav class="client-nav">
+                <ul>
+                    <li><a href="../../index.html">الرئيسية</a></li>
+                    <li><a href="index.html">طلب خدمة</a></li>
+                    <li><a href="orders.html" class="active">طلباتي</a></li>
+                    <li><a href="wallet.html">محفظتي</a></li>
+                    <li><a href="profile.html">الملف الشخصي</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button id="theme-toggle" class="theme-toggle" aria-label="تبديل الوضع الليلي">
+                   <i class="fas fa-moon"></i>
+                </button>
+                <div class="user-menu">
+                    <button class="user-btn">
+                        <i class="fas fa-user-circle"></i>
+                        <span>اسم العميل</span>
+                    </button>
+                </div>
+            </div>
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- محتوى الصفحة -->
+    <main class="orders-main">
+        <div class="client-container">
+            <div class="page-header">
+                <h1 class="page-title">طلباتي</h1>
+                <p class="page-subtitle">إدارة طلبات الخدمات وتتبع حالتها</p>
+            </div>
+
+            <!-- تصفية الطلبات -->
+            <div class="orders-filter">
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">جميع الطلبات</button>
+                    <button class="filter-tab" data-filter="pending">غير المكتملة</button>
+                    <button class="filter-tab" data-filter="completed">المكتملة</button>
+                </div>
+                <div class="filter-search">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="ابحث في طلباتك...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم الطلبات غير المكتملة -->
+            <section class="orders-section">
+                <h2 class="section-title">طلبات غير مكتملة</h2>
+                <div class="orders-grid" id="pendingOrders">
+                    <!-- طلب غير مكتمل 1 -->
+                    <div class="order-card pending" data-order-id="1">
+                        <div class="order-header">
+                            <div class="order-info">
+                                <h3 class="order-title">إصلاح تسرب مياه في المطبخ</h3>
+                                <span class="order-id">#ORD-001</span>
+                            </div>
+                            <div class="order-status pending">قيد التنفيذ</div>
+                        </div>
+                        <div class="order-details">
+                            <div class="order-meta">
+                                <div class="meta-item">
+                                    <i class="fas fa-calendar"></i>
+                                    <span>12 نوفمبر 2023</span>
+                                </div>
+                                <div class="meta-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>10:30 صباحاً</span>
+                                </div>
+                                <div class="meta-item">
+                                    <i class="fas fa-tag"></i>
+                                    <span>السباكة</span>
+                                </div>
+                            </div>
+                            <div class="order-worker">
+                                <div class="worker-info">
+                                    <div class="worker-avatar">
+                                        <i class="fas fa-user-hard-hat"></i>
+                                    </div>
+                                    <div class="worker-details">
+                                        <h4>أحمد محمد</h4>
+                                        <div class="worker-rating">
+                                            <i class="fas fa-star"></i>
+                                            <span>4.8</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-actions">
+                            <button class="btn btn-outline">
+                                <i class="fas fa-comment"></i>
+                                محادثة
+                            </button>
+                            <button class="btn btn-primary complete-btn" data-order-id="1">
+                                <i class="fas fa-check-circle"></i>
+                                إتمام العملية
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- طلب غير مكتمل 2 -->
+                    <div class="order-card pending" data-order-id="2">
+                        <div class="order-header">
+                            <div class="order-info">
+                                <h3 class="order-title">تركيب مكيف سبليت في الصالة</h3>
+                                <span class="order-id">#ORD-002</span>
+                            </div>
+                            <div class="order-status in-progress">في الطريق</div>
+                        </div>
+                        <div class="order-details">
+                            <div class="order-meta">
+                                <div class="meta-item">
+                                    <i class="fas fa-calendar"></i>
+                                    <span>14 نوفمبر 2023</span>
+                                </div>
+                                <div class="meta-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>02:00 مساءً</span>
+                                </div>
+                                <div class="meta-item">
+                                    <i class="fas fa-tag"></i>
+                                    <span>الكهرباء</span>
+                                </div>
+                            </div>
+                            <div class="order-worker">
+                                <div class="worker-info">
+                                    <div class="worker-avatar">
+                                        <i class="fas fa-user-hard-hat"></i>
+                                    </div>
+                                    <div class="worker-details">
+                                        <h4>محمد خالد</h4>
+                                        <div class="worker-rating">
+                                            <i class="fas fa-star"></i>
+                                            <span>4.5</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-actions">
+                            <button class="btn btn-outline">
+                                <i class="fas fa-comment"></i>
+                                محادثة
+                            </button>
+                            <button class="btn btn-primary complete-btn" data-order-id="2">
+                                <i class="fas fa-check-circle"></i>
+                                إتمام العملية
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- طلب غير مكتمل 3 -->
+                    <div class="order-card pending" data-order-id="3">
+                        <div class="order-header">
+                            <div class="order-info">
+                                <h3 class="order-title">دهان غرفة النوم</h3>
+                                <span class="order-id">#ORD-003</span>
+                            </div>
+                            <div class="order-status pending">مقبول</div>
+                        </div>
+                        <div class="order-details">
+                            <div class="order-meta">
+                                <div class="meta-item">
+                                    <i class="fas fa-calendar"></i>
+                                    <span>15 نوفمبر 2023</span>
+                                </div>
+                                <div class="meta-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>09:00 صباحاً</span>
+                                </div>
+                                <div class="meta-item">
+                                    <i class="fas fa-tag"></i>
+                                    <span>الدهان</span>
+                                </div>
+                            </div>
+                            <div class="order-worker">
+                                <div class="worker-info">
+                                    <div class="worker-avatar">
+                                        <i class="fas fa-user-hard-hat"></i>
+                                    </div>
+                                    <div class="worker-details">
+                                        <h4>سامي راشد</h4>
+                                        <div class="worker-rating">
+                                            <i class="fas fa-star"></i>
+                                            <span>4.9</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-actions">
+                            <button class="btn btn-outline">
+                                <i class="fas fa-comment"></i>
+                                محادثة
+                            </button>
+                            <button class="btn btn-primary complete-btn" data-order-id="3">
+                                <i class="fas fa-check-circle"></i>
+                                إتمام العملية
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم الطلبات المكتملة -->
+            <section class="orders-section">
+                <h2 class="section-title">طلبات مكتملة</h2>
+                <div class="orders-grid" id="completedOrders">
+                    <!-- طلب مكتمل 1 -->
+                    <div class="order-card completed" data-order-id="4">
+                        <div class="order-header">
+                            <div class="order-info">
+                                <h3 class="order-title">إصلاح أعطال في لوحة الكهرباء</h3>
+                                <span class="order-id">#ORD-004</span>
+                            </div>
+                            <div class="order-status completed">مكتمل</div>
+                        </div>
+                        <div class="order-details">
+                            <div class="order-meta">
+                                <div class="meta-item">
+                                    <i class="fas fa-calendar"></i>
+                                    <span>5 نوفمبر 2023</span>
+                                </div>
+                                <div class="meta-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>11:00 صباحاً</span>
+                                </div>
+                                <div class="meta-item">
+                                    <i class="fas fa-tag"></i>
+                                    <span>الكهرباء</span>
+                                </div>
+                                <div class="meta-item">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                    <span>75 دينار</span>
+                                </div>
+                            </div>
+                            <div class="order-worker">
+                                <div class="worker-info">
+                                    <div class="worker-avatar">
+                                        <i class="fas fa-user-hard-hat"></i>
+                                    </div>
+                                    <div class="worker-details">
+                                        <h4>يوسف أحمد</h4>
+                                        <div class="worker-rating">
+                                            <i class="fas fa-star"></i>
+                                            <span>4.7</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-rating">
+                            <div class="rating-stars">
+                                <i class="fas fa-star active"></i>
+                                <i class="fas fa-star active"></i>
+                                <i class="fas fa-star active"></i>
+                                <i class="fas fa-star active"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="rating-text">تقييمك: 4/5</span>
+                        </div>
+                        <div class="order-actions">
+                            <button class="btn btn-outline">
+                                <i class="fas fa-redo"></i>
+                                طلب مرة أخرى
+                            </button>
+                            <button class="btn btn-outline">
+                                <i class="fas fa-file-invoice"></i>
+                                فاتورة
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- طلب مكتمل 2 -->
+                    <div class="order-card completed" data-order-id="5">
+                        <div class="order-header">
+                            <div class="order-info">
+                                <h3 class="order-title">تنظيف شقة 3 غرف</h3>
+                                <span class="order-id">#ORD-005</span>
+                            </div>
+                            <div class="order-status completed">مكتمل</div>
+                        </div>
+                        <div class="order-details">
+                            <div class="order-meta">
+                                <div class="meta-item">
+                                    <i class="fas fa-calendar"></i>
+                                    <span>2 نوفمبر 2023</span>
+                                </div>
+                                <div class="meta-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>08:00 صباحاً</span>
+                                </div>
+                                <div class="meta-item">
+                                    <i class="fas fa-tag"></i>
+                                    <span>التنظيف</span>
+                                </div>
+                                <div class="meta-item">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                    <span>50 دينار</span>
+                                </div>
+                            </div>
+                            <div class="order-worker">
+                                <div class="worker-info">
+                                    <div class="worker-avatar">
+                                        <i class="fas fa-user-hard-hat"></i>
+                                    </div>
+                                    <div class="worker-details">
+                                        <h4>فاطمة علي</h4>
+                                        <div class="worker-rating">
+                                            <i class="fas fa-star"></i>
+                                            <span>4.9</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-rating">
+                            <div class="rating-stars">
+                                <i class="fas fa-star active"></i>
+                                <i class="fas fa-star active"></i>
+                                <i class="fas fa-star active"></i>
+                                <i class="fas fa-star active"></i>
+                                <i class="fas fa-star active"></i>
+                            </div>
+                            <span class="rating-text">تقييمك: 5/5</span>
+                        </div>
+                        <div class="order-actions">
+                            <button class="btn btn-outline">
+                                <i class="fas fa-redo"></i>
+                                طلب مرة أخرى
+                            </button>
+                            <button class="btn btn-outline">
+                                <i class="fas fa-file-invoice"></i>
+                                فاتورة
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- طلب مكتمل 3 -->
+                    <div class="order-card completed" data-order-id="6">
+                        <div class="order-header">
+                            <div class="order-info">
+                                <h3 class="order-title">تصليح باب خشبي مكسور</h3>
+                                <span class="order-id">#ORD-006</span>
+                            </div>
+                            <div class="order-status completed">مكتمل</div>
+                        </div>
+                        <div class="order-details">
+                            <div class="order-meta">
+                                <div class="meta-item">
+                                    <i class="fas fa-calendar"></i>
+                                    <span>28 أكتوبر 2023</span>
+                                </div>
+                                <div class="meta-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>03:30 مساءً</span>
+                                </div>
+                                <div class="meta-item">
+                                    <i class="fas fa-tag"></i>
+                                    <span>النجارة</span>
+                                </div>
+                                <div class="meta-item">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                    <span>40 دينار</span>
+                                </div>
+                            </div>
+                            <div class="order-worker">
+                                <div class="worker-info">
+                                    <div class="worker-avatar">
+                                        <i class="fas fa-user-hard-hat"></i>
+                                    </div>
+                                    <div class="worker-details">
+                                        <h4>خالد إبراهيم</h4>
+                                        <div class="worker-rating">
+                                            <i class="fas fa-star"></i>
+                                            <span>4.6</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-rating">
+                            <div class="rating-stars">
+                                <i class="fas fa-star active"></i>
+                                <i class="fas fa-star active"></i>
+                                <i class="fas fa-star active"></i>
+                                <i class="fas fa-star active"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="rating-text">تقييمك: 4.5/5</span>
+                        </div>
+                        <div class="order-actions">
+                            <button class="btn btn-outline">
+                                <i class="fas fa-redo"></i>
+                                طلب مرة أخرى
+                            </button>
+                            <button class="btn btn-outline">
+                                <i class="fas fa-file-invoice"></i>
+                                فاتورة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- نافذة تأكيد إتمام العملية -->
+    <div class="confirmation-overlay" id="completionOverlay">
+        <div class="confirmation-container">
+            <div class="confirmation-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>تأكيد إتمام الخدمة</h2>
+            <p>هل أنت متأكد من أن الخدمة قد اكتملت بشكل مرضٍ؟</p>
+            <div class="confirmation-actions">
+                <button class="btn btn-outline" id="cancelCompletionBtn">
+                    إلغاء
+                </button>
+                <button class="btn btn-primary" id="confirmCompletionBtn">
+                    نعم، اكتملت الخدمة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/customer.js"></script>
+    <script src="js/orders.js"></script>
+</body>
+</html>

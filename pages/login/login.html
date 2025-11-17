@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - منصة إتقان</title>
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/login-responsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- رأس الصفحة -->
+    <header class="auth-header">
+        <div class="auth-container">
+            <div class="logo-section">
+                <img src="../../img/etqan-logo.png" alt="شعار إتقان" class="logo">
+                <h1 class="site-name">إتقان</h1>
+            </div>
+            <nav class="auth-nav">
+                <ul>
+                    <li><a href="../../index.html">الرئيسية</a></li>
+                    <li><a href="#client" class="account-type active" data-type="client">عميل</a></li>
+                    <li><a href="#artisan" class="account-type" data-type="artisan">حرفي</a></li>
+                    <li><a href="#contractor" class="account-type" data-type="contractor">مقاول</a></li>
+                    <li><a href="#supplier" class="account-type" data-type="supplier">مورد</a></li>
+                    <li><a href="#company" class="account-type" data-type="company">شركة بناء</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button id="theme-toggle" class="theme-toggle" aria-label="تبديل الوضع الليلي">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم تسجيل الدخول / إنشاء حساب -->
+    <main class="auth-main">
+        <div class="auth-container">
+            <div class="auth-content">
+                <div class="auth-card">
+                    <div class="auth-card-inner">
+                        <!-- وجه تسجيل الدخول -->
+                        <div class="auth-face auth-login">
+                            <h2>تسجيل الدخول</h2>
+                            <form class="auth-form" id="loginForm">
+                                <div class="form-group">
+                                    <input type="email" placeholder="البريد الإلكتروني" required id="loginEmail">
+                                </div>
+                                <div class="form-group">
+                                    <input type="password" placeholder="كلمة المرور" required id="loginPassword">
+                                </div>
+                                <div class="form-options">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="rememberMe">
+                                        <span class="checkmark"></span>
+                                        تذكرني
+                                    </label>
+                                    <a href="#" class="forgot-password">هل نسيت كلمة المرور؟</a>
+                                </div>
+
+                                <!-- أزرار أنواع الحسابات -->
+                                <div class="account_type_selector_login_account_types">
+                                    <h3>اختر نوع الحساب</h3>
+                                    <div class="account-type-buttons">
+                                        <button type="button" class="account-type-btn" data-type="client">
+                                            <i class="fas fa-user"></i>
+                                            عميل
+                                        </button>
+                                        <button type="button" class="account-type-btn" data-type="artisan">
+                                            <i class="fas fa-tools"></i>
+                                            حرفي
+                                        </button>
+                                        <button type="button" class="account-type-btn" data-type="contractor">
+                                            <i class="fas fa-hard-hat"></i>
+                                            مقاول
+                                        </button>
+                                        <button type="button" class="account-type-btn" data-type="supplier">
+                                            <i class="fas fa-warehouse"></i>
+                                            مورد
+                                        </button>
+                                        <button type="button" class="account-type-btn" data-type="company">
+                                            <i class="fas fa-building"></i>
+                                            شركة بناء
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary btn-full" id="loginSubmitBtn">
+                                    <i class="fas fa-sign-in-alt"></i>
+                                    تسجيل الدخول
+                                </button>
+                                <div class="auth-divider">
+                                    <span>أو</span>
+                                </div>
+                                <button type="button" class="btn btn-google btn-full">
+                                    <i class="fab fa-google"></i>
+                                    تسجيل الدخول بواسطة Google
+                                </button>
+                            </form>
+                            <p class="auth-switch">
+                                ليس لديك حساب؟ 
+                                <a href="#" class="switch-to-register">إنشاء حساب</a>
+                            </p>
+                        </div>
+
+                        <!-- وجه إنشاء حساب -->
+                        <div class="auth-face auth-register">
+                            <h2>إنشاء حساب جديد</h2>
+                            
+                            <!-- أزرار أنواع الحسابات -->
+                            <div class="account-type-selector">
+                                <button type="button" class="account-type-btn active" data-type="client">
+                                    <i class="fas fa-user"></i>
+                                    عميل
+                                </button>
+                                <button type="button" class="account-type-btn" data-type="artisan">
+                                    <i class="fas fa-tools"></i>
+                                    حرفي
+                                </button>
+                                <button type="button" class="account-type-btn" data-type="contractor">
+                                    <i class="fas fa-hard-hat"></i>
+                                    مقاول
+                                </button>
+                                <button type="button" class="account-type-btn" data-type="supplier">
+                                    <i class="fas fa-warehouse"></i>
+                                    مورد
+                                </button>
+                                <button type="button" class="account-type-btn" data-type="company">
+                                    <i class="fas fa-building"></i>
+                                    شركة بناء
+                                </button>
+                            </div>
+
+                            <!-- نموذج العميل -->
+                            <form class="auth-form register-form active" data-type="client">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <input type="text" placeholder="الاسم الأول" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="text" placeholder="الاسم الأخير" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" placeholder="البريد الإلكتروني" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" placeholder="العنوان" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" placeholder="الرقم الوطني" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="tel" placeholder="رقم الهاتف" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="password" placeholder="كلمة المرور" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="password" placeholder="تأكيد كلمة المرور" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-full">إنشاء حساب</button>
+                            </form>
+
+                            <!-- نموذج الحرفي -->
+                            <form class="auth-form register-form" data-type="artisan">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <input type="text" placeholder="الاسم الأول" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="text" placeholder="الاسم الأخير" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" placeholder="البريد الإلكتروني" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" placeholder="العنوان" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" placeholder="المهنة/التخصص" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="number" placeholder="سنوات الخبرة" min="0" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" placeholder="الرقم الوطني" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="tel" placeholder="رقم الهاتف" required>
+                                </div>
+                                <div class="form-group">
+                                    <textarea placeholder="المهارات والخبرات" rows="3"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <input type="password" placeholder="كلمة المرور" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="password" placeholder="تأكيد كلمة المرور" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-full">إنشاء حساب</button>
+                            </form>
+
+                            <!-- نموذج المقاول -->
+                            <form class="auth-form register-form" data-type="contractor">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <input type="text" placeholder="الاسم الأول" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="text" placeholder="الاسم الأخير" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" placeholder="اسم الشركة (اختياري)">
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" placeholder="البريد الإلكتروني" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" placeholder="العنوان" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" placeholder="رقم السجل التجاري" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="tel" placeholder="رقم الهاتف" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" placeholder="نوع المشاريع المتخصصة" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="number" placeholder="عدد العمال" min="0">
+                                </div>
+                                <div class="form-group">
+                                    <input type="password" placeholder="كلمة المرور" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="password" placeholder="تأكيد كلمة المرور" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-full">إنشاء حساب</button>
+                            </form>
+
+                            <!-- نموذج المورد -->
+                            <form class="auth-form register-form" data-type="supplier">
+                                <div class="form-group">
+                                    <input type="text" placeholder="اسم المحل/المؤسسة" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" placeholder="البريد الإلكتروني" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" placeholder="عنوان المحل" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" placeholder="نوع المنتجات/الخدمات" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" placeholder="رقم السجل التجاري" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="tel" placeholder="رقم الهاتف" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" placeholder="الموقع الإلكتروني (اختياري)">
+                                </div>
+                                <div class="form-group">
+                                    <textarea placeholder="وصف المنتجات/الخدمات" rows="3"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <input type="password" placeholder="كلمة المرور" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="password" placeholder="تأكيد كلمة المرور" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-full">إنشاء حساب</button>
+                            </form>
+
+                            <!-- نموذج شركة البناء -->
+                            <form class="auth-form register-form" data-type="company">
+                                <div class="form-group">
+                                    <input type="text" placeholder="اسم الشركة" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" placeholder="البريد الإلكتروني" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" placeholder="عنوان الشركة" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" placeholder="رقم السجل التجاري" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="tel" placeholder="رقم الهاتف" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" placeholder="المدير المسؤول" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" placeholder="نوع المشاريع" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="number" placeholder="عدد الموظفين" min="0">
+                                </div>
+                                <div class="form-group">
+                                    <input type="password" placeholder="كلمة المرور" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="password" placeholder="تأكيد كلمة المرور" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-full">إنشاء حساب</button>
+                            </form>
+
+                            <p class="auth-switch">
+                                لديك حساب بالفعل؟ 
+                                <a href="#" class="switch-to-login">تسجيل الدخول</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="auth-footer">
+        <div class="auth-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo-section">
+                        <img src="../../img/etqan-logo.png" alt="شعار إتقان" class="logo">
+                        <h3 class="site-name">إتقان</h3>
+                    </div>
+                    <p>منصة إتقان هي جسر رقمي يربط بين أصحاب المهارات والحرف مع الشركات والمستخدمين الباحثين عن خدمات موثوقة وعالية الجودة.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="../../index.html">الرئيسية</a></li>
+                        <li><a href="../../index.html#problem">المشكلة</a></li>
+                        <li><a href="../../index.html#solutions">الحلول</a></li>
+                        <li><a href="../../index.html#features">الميزات</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>أنواع الحسابات</h4>
+                    <ul>
+                        <li><a href="#client">عميل</a></li>
+                        <li><a href="#artisan">حرفي</a></li>
+                        <li><a href="#contractor">مقاول</a></li>
+                        <li><a href="#supplier">مورد</a></li>
+                        <li><a href="#company">شركة بناء</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>تابعنا</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة &copy; 2023 منصة إتقان</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/login.js"></script>
+</body>
+</html>

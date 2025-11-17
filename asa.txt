@@ -1,0 +1,90 @@
+etqan-frontend/
+├── 📄 index.html              
+├── 📁 css/                           
+│   ├── main.css                       
+│   ├── responsive.css                                
+│   ├── header.css  
+│   ├── footer.css  
+│   ├── cards.css   
+│   ├── forms.css   
+│   └── buttons.css  
+├── 📁 js/ 
+│   └── main.js                            
+│   
+│    
+├── 📁 img/                         
+│   └── etqan-logo.png
+│
+└── 📁 pages/                            
+    ├── 📁 login/  
+    │   ├── 📁 css/
+    │   ├──  login.css and 
+    │   ├──  login-responsive.css
+    │   ├──── 📁 js/
+    │   ├──  login.js      
+    │   │             
+    │   └── index.html
+    ├── 📁 customer/
+    │   ├── index.html
+    │   ├── orders.html
+    │   ├── wallet.html
+    │   ├── profile.html
+    │   📁 css/                      
+    │   ├── wallet.css
+    │   ├── profile.css
+    │   ├── customer-responsive.css
+    │   ├── customer.css
+    │   📁 js/
+    │   ├── wallet.js
+    │   ├── customer.js
+    │   ├── profile.js
+    │   └── orders.js
+    │
+    ├── 📁 3amloon/                       
+    │   ├── index.html
+    │   ├── orders.html
+    │   ├── wallet.html
+    │   ├── profile.html
+    │   📁 css/                      
+    │   ├── wallet.css
+    │   ├── profile.css
+    │   ├── 3amloon-responsive.css
+    │   ├── 3amloon.css
+    │   📁 js/
+    │   ├── wallet.js
+    │   ├── 3amloon.js
+    │   ├── profile.js
+    │   └── orders.js
+    │
+    ├── 📁 al-muqawiloon/                       
+    │   ├── index_al_omalaa.html
+    │   ├── لوحة الاعمال.html
+    │   ├── محفظتي.html
+    │   ├── الاشعارات.html
+    │   ├── بياناتي.html
+    │   └── اتمام العمل.html
+    ├── 📁 shariket al-benaa/                       
+    │   ├── index_al_omalaa.html
+    │   ├── لوحة الاعمال.html
+    │   ├── محفظتي.html
+    │   ├── الاشعارات.html
+    │   ├── بياناتي.html
+    │   └── اتمام العمل.html
+    ├── 📁 matajer al-mawarid/                       
+    │   ├── index_al_omalaa.html
+    │   ├── لوحة الاعمال.html
+    │   ├── محفظتي.html
+    │   ├── الاشعارات.html
+    │   ├── بياناتي.html
+    │   └── اتمام العمل.html
+    ├── 📁 markaz al-siyana/                       
+    │   ├── index_al_omalaa.html
+    │   ├── لوحة الاعمال.html
+    │   ├── محفظتي.html
+    │   ├── الاشعارات.html
+    │   ├── بياناتي.html
+    │   └── اتمام العمل.html
+    └── 📁 static/                     
+        ├── contact.html
+        └── how-it-works.html 
+       

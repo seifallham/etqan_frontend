@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة إتقان - Etqan</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/buttons.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- رأس الصفحة -->
+    <header class="header">
+        <div class="container">
+            <div class="logo-section">
+                <img src="img/etqan-logo.png" alt="شعار إتقان" class="logo">
+                <h1 class="site-name">إتقان</h1>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#problem">المشكلة</a></li>
+                    <li><a href="#solutions">الحلول</a></li>
+                    <li><a href="#features">الميزات</a></li>
+                    <li><a href="#products">منتجات إتقان</a></li>
+                    <li><a href="#stats">الإنجازات</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button id="theme-toggle" class="theme-toggle" aria-label="تبديل الوضع الليلي">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="auth-buttons">
+                    <a href="pages/login/login.html" class="btn btn-outline">تسجيل الدخول</a>
+                    <a href="pages/login/login.html" class="btn btn-primary">إنشاء حساب</a>
+                </div>
+            </div>
+            <div class="mobile-menu-toggle" >
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم البطل الرئيسي -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="hero-title">منصة إتقان - حلول رقمية متكاملة للخدمات الحرفية</h2>
+                <p class="hero-description">
+                    نحن نربط الحرفيين المهرة بالعملاء والشركات في بيئة رقمية آمنة ومضمونة. نوفر حلولاً شاملة لجميع احتياجاتك من الخدمات الحرفية والإنشائية.
+                </p>
+                <div class="hero-features">
+                    <div class="feature-badge">
+                        <i class="fas fa-check-circle"></i>
+                        <span>توصيل موثوق</span>
+                    </div>
+                    <div class="feature-badge">
+                        <i class="fas fa-check-circle"></i>
+                        <span>جودة مضمونة</span>
+                    </div>
+                    <div class="feature-badge">
+                        <i class="fas fa-check-circle"></i>
+                        <span>أسعار شفافة</span>
+                    </div>
+                    <div class="feature-badge">
+                        <i class="fas fa-check-circle"></i>
+                        <span>دفع آمن</span>
+                    </div>
+                </div>
+                <div class="hero-actions">
+                    <a href="pages/login/login.html" class="btn btn-primary btn-large">ابحث عن حرفي</a>
+                    <a href="pages/login/login.html" class="btn btn-secondary btn-large">انضم كحرفي</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="img/etqan-logo.png" alt="رسم توضيحي للمنصة">
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المشكلة -->
+<section id="problem" class="problem-section">
+    <div class="container">
+        <h2 class="section-title">ما المشكلة التي نحلها؟</h2>
+        <div class="problem-content">
+            <div class="problem-text">
+                <p>يواجه قطاع الخدمات الحرفية في العالم العربي تحديات كبيرة تعيق نموه وتطوره:</p>
+                <ul class="problem-list">
+                    <li>
+                        <i class="fas fa-exclamation-circle"></i>
+                        <div>
+                            <h3>تشتت العرض والطلب</h3>
+                            <p>صعوبة في العثور على حرفيين موثوقين أو عملاء محتملين</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-exclamation-circle"></i>
+                        <div>
+                            <h3>غياب معايير الجودة</h3>
+                            <p>لا توجد معايير موحدة للجودة أو أنظمة تقييم دقيقة</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-exclamation-circle"></i>
+                        <div>
+                            <h3>ضعف الشفافية</h3>
+                            <p>تفاوت كبير في الأسعار وغياب آليات المساءلة والتعويض</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-exclamation-circle"></i>
+                        <div>
+                            <h3>محدودية الفرص</h3>
+                            <p>الحرفيون يعتمدون على نطاق جغرافي ضيق وعلاقات محدودة</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="problem-visual">
+                <div class="problem-chart">
+                    <div class="chart-bar" data-percentage="78">
+                        <div class="bar-label">
+                            <span>صعوبة إيجاد حرفي موثوق</span>
+                            <span class="bar-percentage">78%</span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="chart-bar" data-percentage="65">
+                        <div class="bar-label">
+                            <span>تفاوت كبير في الأسعار</span>
+                            <span class="bar-percentage">65%</span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="chart-bar" data-percentage="72">
+                        <div class="bar-label">
+                            <span>غياب ضمانات الجودة</span>
+                            <span class="bar-percentage">72%</span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="chart-bar" data-percentage="60">
+                        <div class="bar-label">
+                            <span>عدم وجود عقود واضحة</span>
+                            <span class="bar-percentage">60%</span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- قسم الحلول -->
+    <section id="solutions" class="solutions-section">
+        <div class="container">
+            <h2 class="section-title">حلول منصة إتقان</h2>
+            <div class="solutions-grid">
+                <div class="solution-card">
+                    <div class="solution-icon">
+                        <i class="fas fa-bridge"></i>
+                    </div>
+                    <h3>جسر رقمي متكامل</h3>
+                    <p>نوفر منصة رقمية تربط الحرفيين بالعملاء والشركات والموردين في بيئة واحدة متكاملة</p>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>نظام تقييم ومراجعة</h3>
+                    <p>نظام تقييم دقيق يضمن الجودة والشفافية ويساعد في بناء الثقة بين جميع الأطراف</p>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <h3>عقود إلكترونية آمنة</h3>
+                    <p>عقود إلكترونية واضحة تحفظ حقوق جميع الأطراف وتحد من حالات الغش أو الاستغلال</p>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>نظام دفع آمن</h3>
+                    <p>نظام دفع إلكتروني آمن مع فواتير رقمية وضمانات تحمي المستخدمين والحرفيين</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم أنواع الحسابات -->
+    <section class="account-types">
+        <div class="container">
+            <h2 class="section-title">انضم إلى منصة إتقان</h2>
+            <div class="account-cards">
+                <div class="account-card">
+                    <div class="account-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>عميل</h3>
+                    <p>ابحث عن حرفيين موثوقين لجميع احتياجاتك</p>
+                    <a href="pages/login/al_omalaa.html" class="btn btn-outline">انضم كعميل</a>
+                </div>
+                <div class="account-card">
+                    <div class="account-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>حرفي</h3>
+                    <p>عرض مهاراتك ووسع قاعدة عملائك</p>
+                    <a href="pages/login/al-3amloon.html" class="btn btn-outline">انضم كحرفي</a>
+                </div>
+                <div class="account-card">
+                    <div class="account-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>شركة بناء</h3>
+                    <p>عرض مهاراتك ووسع قاعدة عملائك</p>
+                    <a href="pages/login/al-3amloon.html" class="btn btn-outline">انضم كشركة بناء</a>
+                </div>
+                <div class="account-card">
+                    <div class="account-icon">
+                        <i class="fas fa-hard-hat"></i>
+                    </div>
+                    <h3>مقاول</h3>
+                    <p>ادارة مشاريعك والعثور على حرفيين موثوقين</p>
+                    <a href="pages/login/al-muqawiloon.html" class="btn btn-outline">انضم كمقاول</a>
+                </div>
+                <div class="account-card">
+                    <div class="account-icon">
+                        <i class="fas fa-warehouse"></i>
+                    </div>
+                    <h3>مورد</h3>
+                    <p>عرض منتجاتك وموادك للحرفيين والمقاولين</p>
+                    <a href="pages/login/matajer al-mawarid.html" class="btn btn-outline">انضم كمورد</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الميزات -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <h2 class="section-title">مميزات منصة إتقان</h2>
+            <div class="features-content">
+                <div class="features-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h3>بحث ذكي متقدم</h3>
+                            <p>ابحث عن الحرفيين حسب التخصص، الموقع، التقييمات، والخبرة باستخدام خوارزميات ذكية</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h3>نظام تواصل متكامل</h3>
+                            <p>دردشة فورية داخل المنصة مع إمكانية مشاركة الصور والملفات والموقع الجغرافي</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h3>دفع إلكتروني آمن</h3>
+                            <p>أنظمة دفع متعددة مع فواتير إلكترونية وتأمين للدفعات لحماية جميع الأطراف</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h3>تتبع الطلبات</h3>
+                            <p>تتبع حالة طلباتك خطوة بخطوة من لحظة الطلب حتى الانتهاء والتسليم</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="features-visual">
+                    <div class="features-showcase">
+                        <div class="showcase-item active">
+                            <img src="img/etqan-logo.png" alt="ميزة البحث">
+                            <h4>البحث الذكي</h4>
+                        </div>
+                        <div class="showcase-item">
+                            <img src="img/etqan-logo.png" alt="ميزة المحادثة">
+                            <h4>التواصل المباشر</h4>
+                        </div>
+                        <div class="showcase-item">
+                            <img src="img/etqan-logo.png" alt="ميزة الدفع">
+                            <h4>الدفع الآمن</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم منتجات إتقان -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <h2 class="section-title">خدمات ومنتجات إتقان</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-icon">
+                        <i class="fas fa-faucet"></i>
+                    </div>
+                    <h3>السباكة</h3>
+                    <p>جميع أعمال السباكة المنزلية والتجارية</p>
+                    <a href="#" class="btn btn-outline">استعرض الخدمات</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>الكهرباء</h3>
+                    <p>تركيب وإصلاح جميع الأعمال الكهربائية</p>
+                    <a href="#" class="btn btn-outline">استعرض الخدمات</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">
+                        <i class="fas fa-paint-roller"></i>
+                    </div>
+                    <h3>الدهان</h3>
+                    <p>أعمال الدهان والديكورات المنزلية</p>
+                    <a href="#" class="btn btn-outline">استعرض الخدمات</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">
+                        <i class="fas fa-hammer"></i>
+                    </div>
+                    <h3>النجارة</h3>
+                    <p>أعمال النجارة والأثاث المنزلي</p>
+                    <a href="#" class="btn btn-outline">استعرض الخدمات</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">
+                        <i class="fas fa-broom"></i>
+                    </div>
+                    <h3>التنظيف</h3>
+                    <p>خدمات التنظيف المنزلي والتجاري</p>
+                    <a href="#" class="btn btn-outline">استعرض الخدمات</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>الصيانة</h3>
+                    <p>صيانة الأجهزة والمركبات والمعدات</p>
+                    <a href="#" class="btn btn-outline">استعرض الخدمات</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الإحصائيات -->
+    <section id="stats" class="stats-section">
+        <div class="container">
+            <h2 class="section-title">إنجازات منصة إتقان</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number" data-target="5000">0</h3>
+                        <p class="stat-label">حرفي موثوق</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number" data-target="15000">0</h3>
+                        <p class="stat-label">مشروع مكتمل</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-smile"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number" data-target="20000">0</h3>
+                        <p class="stat-label">عميل راضي</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number" data-target="95">0</h3>
+                        <p class="stat-label">معدل الرضا</p>
+                    </div>
+                </div>
+            </div>
+            <div class="stats-chart">
+                <div class="chart-container">
+                    <canvas id="statsChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo-section">
+                        <img src="img/etqan-logo.png" alt="شعار إتقان" class="logo">
+                        <h3 class="site-name">إتقان</h3>
+                    </div>
+                    <p>منصة إتقان هي جسر رقمي يربط بين أصحاب المهارات والحرف مع الشركات والمستخدمين الباحثين عن خدمات موثوقة وعالية الجودة.</p>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+962 7 1234 5678</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@etqan.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>عمان، الأردن</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#problem">المشكلة</a></li>
+                        <li><a href="#solutions">الحلول</a></li>
+                        <li><a href="#features">الميزات</a></li>
+                        <li><a href="#products">منتجات إتقان</a></li>
+                        <li><a href="#stats">الإنجازات</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>الحسابات</h4>
+                    <ul>
+                        <li><a href="pages/login/al_omalaa.html">عميل</a></li>
+                        <li><a href="pages/login/al-3amloon.html">حرفي</a></li>
+                        <li><a href="pages/login/al-muqawiloon.html">مقاول</a></li>
+                        <li><a href="pages/login/matajer al-mawarid.html">مورد</a></li>
+                        <li><a href="pages/login/shariket al-benaa.html">شركات البناء</a></li>
+                        <li><a href="pages/login/markaz al-siyana.html">مراكز الصيانة</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>تابعنا</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <div class="newsletter">
+                        <h5>اشترك في نشرتنا الإخبارية</h5>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="بريدك الإلكتروني" required>
+                            <button type="submit" class="btn btn-primary">اشتراك</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>جميع الحقوق محفوظة &copy; 2023 منصة إتقان</p>
+                    <div class="footer-links">
+                        <a href="#">سياسة الخصوصية</a>
+                        <a href="#">شروط الاستخدام</a>
+                        <a href="#">سياسة الاسترجاع</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

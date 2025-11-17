@@ -1,0 +1,568 @@
+/* تنسيقات صفحة المحفظة */
+.wallet-overview {
+    padding: 80px 32px 0;
+}
+
+.balance-card {
+    background: linear-gradient(135deg, var(--primary-color), #FF8C35);
+    border-radius: var(--border-radius);
+    padding: 32px;
+    color: white;
+    box-shadow: var(--box-shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.balance-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(180deg); }
+}
+
+.balance-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.balance-header h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.balance-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.balance-amount {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.balance-amount .amount {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.balance-amount .currency {
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin-right: 8px;
+}
+
+.balance-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.detail-item {
+    text-align: center;
+}
+
+.detail-item .label {
+    display: block;
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin-bottom: 6px;
+}
+
+.detail-item .value {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.detail-item .value.positive {
+    color: #2EC4B6;
+}
+
+/* إحصائيات المحفظة */
+.wallet-stats {
+    padding: 24px 32px 0;
+}
+
+.wallet-stats .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.wallet-stats .stat-card {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 24px;
+    box-shadow: var(--box-shadow);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: var(--transition);
+}
+
+.wallet-stats .stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.wallet-stats .stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--primary-color), #FF8C35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+}
+
+.wallet-stats .stat-content h3 {
+    font-size: 0.95rem;
+    color: var(--gray-medium);
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.wallet-stats .stat-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--dark-color);
+    margin-bottom: 4px;
+}
+
+.wallet-stats .stat-value span {
+    font-size: 1rem;
+    color: var(--gray-medium);
+}
+
+.wallet-stats .stat-change {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.85rem;
+}
+
+.wallet-stats .stat-change.positive {
+    color: var(--success-color);
+    font-weight: 500;
+}
+
+/* حركة المعاملات */
+.transactions-section {
+    background: white;
+    margin: 24px 32px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.transactions-section .section-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--gray-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.filter-options {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.filter-options select {
+    padding: 8px 12px;
+    border: 2px solid var(--gray-light);
+    border-radius: var(--border-radius);
+    font-family: inherit;
+    font-size: 0.9rem;
+    background: white;
+    color: var(--dark-color);
+}
+
+.transactions-list {
+    padding: 0;
+}
+
+.transaction-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--gray-light);
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.transaction-item:hover {
+    background: var(--gray-light);
+}
+
+.transaction-item:last-child {
+    border-bottom: none;
+}
+
+.transaction-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.transaction-item.income .transaction-icon {
+    background: rgba(46, 196, 182, 0.1);
+    color: var(--success-color);
+}
+
+.transaction-item.withdrawal .transaction-icon {
+    background: rgba(255, 107, 53, 0.1);
+    color: var(--primary-color);
+}
+
+.transaction-item.pending .transaction-icon {
+    background: rgba(255, 159, 28, 0.1);
+    color: var(--warning-color);
+}
+
+.transaction-details {
+    flex: 1;
+}
+
+.transaction-details h4 {
+    font-size: 1rem;
+    margin-bottom: 4px;
+    color: var(--dark-color);
+    font-weight: 600;
+}
+
+.transaction-details p {
+    font-size: 0.9rem;
+    color: var(--gray-medium);
+    margin-bottom: 4px;
+}
+
+.transaction-date {
+    font-size: 0.8rem;
+    color: var(--gray-dark);
+}
+
+.transaction-amount {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.transaction-amount .amount {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.transaction-amount .amount.positive {
+    color: var(--success-color);
+}
+
+.transaction-amount .amount.negative {
+    color: var(--primary-color);
+}
+
+.transaction-amount .amount.pending {
+    color: var(--warning-color);
+}
+
+.transaction-amount .status {
+    font-size: 0.8rem;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-weight: 500;
+}
+
+.transaction-amount .status.completed {
+    background: rgba(46, 196, 182, 0.1);
+    color: var(--success-color);
+}
+
+.transaction-amount .status.pending {
+    background: rgba(255, 159, 28, 0.1);
+    color: var(--warning-color);
+}
+
+.load-more {
+    padding: 20px 24px;
+    text-align: center;
+    border-top: 1px solid var(--gray-light);
+}
+
+/* طرق السحب */
+.withdrawal-methods {
+    background: white;
+    margin: 0 32px 32px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.methods-grid {
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.method-card {
+    border: 2px solid var(--gray-light);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.method-card:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.method-card.primary {
+    border-color: var(--primary-color);
+    background: linear-gradient(135deg, rgba(255, 107, 53, 0.05), rgba(255, 140, 53, 0.05));
+}
+
+.method-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.method-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: var(--gray-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: var(--primary-color);
+    flex-shrink: 0;
+}
+
+.method-info h4 {
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+    color: var(--dark-color);
+    font-weight: 600;
+}
+
+.method-info p {
+    font-size: 0.9rem;
+    color: var(--gray-medium);
+    margin: 0;
+}
+
+.method-actions {
+    margin-right: auto;
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    color: var(--gray-medium);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-icon:hover {
+    background: var(--gray-light);
+    color: var(--dark-color);
+}
+
+.method-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.account-number {
+    font-size: 0.9rem;
+    color: var(--gray-dark);
+    font-family: monospace;
+}
+
+.default-badge {
+    background: var(--primary-color);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* نماذج المحفظة */
+.amount-input {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.amount-input input {
+    padding-left: 60px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: right;
+}
+
+.amount-input .currency {
+    position: absolute;
+    left: 20px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--gray-medium);
+}
+
+.amount-slider {
+    margin-top: 16px;
+}
+
+.amount-slider input[type="range"] {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--gray-light);
+    outline: none;
+}
+
+.amount-slider input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.slider-labels {
+    display: flex;
+    margin: 20px 280px 20px 30px;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: var(--gray-medium);
+}
+
+.withdraw-summary {
+    background: var(--gray-light);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    margin: 20px 280px 20px 30px;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.summary-item:last-child {
+    border-bottom: none;
+}
+
+.summary-item.total {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--dark-color);
+}
+
+.form-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.check-input {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--gray-light);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.check-label {
+    font-size: 0.9rem;
+    color: var(--dark-color);
+    cursor: pointer;
+}
+
+.bank-fields {
+    display: none;
+}
+
+/* أنماط الوضع الليلي لصفحة المحفظة */
+body.dark-mode .wallet-stats .stat-card,
+body.dark-mode .transactions-section,
+body.dark-mode .withdrawal-methods {
+    background: #1e1e1e;
+    color: #e0e0e0;
+}
+
+body.dark-mode .transaction-item:hover {
+    background: #2d2d2d;
+}
+
+body.dark-mode .method-card {
+    background: #1e1e1e;
+    border-color: #3d3d3d;
+}
+
+body.dark-mode .method-card.primary {
+    background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(255, 140, 53, 0.1));
+}
+
+body.dark-mode .method-icon {
+    background: #2d2d2d;
+}
+
+body.dark-mode .withdraw-summary {
+    background: #2d2d2d;
+}
+
+body.dark-mode .summary-item {
+    border-bottom-color: #3d3d3d;
+}
+
+body.dark-mode .filter-options select {
+    background: #2d2d2d;
+    border-color: #3d3d3d;
+    color: #e0e0e0;
+}
+
+body.dark-mode .amount-slider input[type="range"] {
+    background: #3d3d3d;
+}

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المحفظة - منصة إتقان</title>
+    <link rel="stylesheet" href="css/3amloon.css">
+    <link rel="stylesheet" href="css/3amloon-responsive.css">
+    <link rel="stylesheet" href="css/wallet.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- شريط التنقل الجانبي -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-section">
+                <img src="../../img/etqan-logo.png" alt="شعار إتقان" class="logo">
+                <h1 class="site-name">إتقان</h1>
+            </div>
+            <!-- <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button> -->
+        </div>
+        
+        <nav class="sidebar-nav">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <img src="../../img/etqan-logo.png" alt="صورة العامل">
+                </div>
+                <div class="user-info">
+                    <h3>محمد أحمد</h3>
+                    <span>عامل محترف</span>
+                </div>
+                <div class="user-rating">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <span>4.7</span>
+                </div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li>
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        <span>لوحة التحكم</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="schedule.html" class="nav-link">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>الجداول</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="wallet.html" class="nav-link active">
+                        <i class="fas fa-wallet"></i>
+                        <span>المحفظة</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="profile.html" class="nav-link">
+                        <i class="fas fa-user-cog"></i>
+                        <span>الملف الشخصي</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <a href="../login/login.html" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>تسجيل الخروج</span>
+                </a>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <!-- شريط العنوان العلوي -->
+        <header class="content-header fixed-header">
+            <div class="header-left">
+                <h2>المحفظة المالية</h2>
+                <p>إدارة أموالك ومتابعة المعاملات والتحويلات</p>
+            </div>
+            <div class="header-right">
+                <!-- <button class="notification-bell" id="notificationBell">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count">2</span>
+                </button> -->
+                
+                <div class="online-status">
+                    <div class="status-indicator online"></div>
+                    <span>متصل</span>
+                </div>
+                
+                <div class="theme-switcher">
+                    <input type="checkbox" id="theme-toggle" class="theme-checkbox">
+                    <label for="theme-toggle" class="theme-label">
+                        <i class="fas fa-moon"></i>
+                        <i class="fas fa-sun"></i>
+                        <!-- <span class="theme-ball"></span> -->
+                        <span class="theme-text">الوضع الليلي</span>
+                    </label>
+                </div>
+            </div>
+        </header>
+
+        <!-- بطاقة الرصيد الرئيسية -->
+        <section class="wallet-overview">
+            <div class="balance-card">
+                <div class="balance-header">
+                    <h3>الرصيد المتاح</h3>
+                    <div class="balance-actions">
+                        <button class="btn btn-outline" id="withdrawBtn">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>سحب الأموال</span>
+                        </button>
+                        <button class="btn btn-primary" id="transferBtn">
+                            <i class="fas fa-exchange-alt"></i>
+                            <span>تحويل</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="balance-amount">
+                    <span class="amount">3,750</span>
+                    <span class="currency">دينار</span>
+                </div>
+                
+                <div class="balance-details">
+                    <div class="detail-item">
+                        <span class="label">الأرباح هذا الشهر</span>
+                        <span class="value positive">2,150 دينار</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">المبلغ المعلق</span>
+                        <span class="value">850 دينار</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">آخر سحب</span>
+                        <span class="value">1,500 دينار</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- إحصائيات سريعة -->
+        <section class="wallet-stats">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>إجمالي الأرباح</h3>
+                        <div class="stat-value">18,250 <span>دينار</span></div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>15% عن الشهر الماضي</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>الطلبات المكتملة</h3>
+                        <div class="stat-value">42</div>
+                        <div class="stat-change">
+                            <span>هذا الشهر</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-money-check"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>متوسط الربح</h3>
+                        <div class="stat-value">435 <span>دينار</span></div>
+                        <div class="stat-change">
+                            <span>لكل طلب</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-piggy-bank"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>المدخرات</h3>
+                        <div class="stat-value">5,200 <span>دينار</span></div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>20% زيادة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- حركة المعاملات -->
+        <section class="transactions-section">
+            <div class="section-header">
+                <h3>حركة المعاملات</h3>
+                <div class="filter-options">
+                    <select id="transactionFilter">
+                        <option value="all">جميع المعاملات</option>
+                        <option value="income">الإيداعات</option>
+                        <option value="withdrawal">السحوبات</option>
+                        <option value="pending">المعلقة</option>
+                    </select>
+                    <button class="btn btn-outline" id="exportBtn">
+                        <i class="fas fa-download"></i>
+                        <span>تصدير البيانات</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="transactions-list">
+                <div class="transaction-item income">
+                    <div class="transaction-icon">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                    <div class="transaction-details">
+                        <h4>إيداع رصيد</h4>
+                        <p>دفعة طلب #ORD-0125</p>
+                        <span class="transaction-date">اليوم - 10:30 ص</span>
+                    </div>
+                    <div class="transaction-amount">
+                        <span class="amount positive">+350 دينار</span>
+                        <span class="status completed">مكتمل</span>
+                    </div>
+                </div>
+                
+                <div class="transaction-item withdrawal">
+                    <div class="transaction-icon">
+                        <i class="fas fa-arrow-up"></i>
+                    </div>
+                    <div class="transaction-details">
+                        <h4>سحب إلى البنك</h4>
+                        <p>البنك الأهلي - 4587**</p>
+                        <span class="transaction-date">أمس - 02:15 م</span>
+                    </div>
+                    <div class="transaction-amount">
+                        <span class="amount negative">-1,500 دينار</span>
+                        <span class="status completed">مكتمل</span>
+                    </div>
+                </div>
+                
+                <div class="transaction-item income">
+                    <div class="transaction-icon">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                    <div class="transaction-details">
+                        <h4>دفعة مسبقة</h4>
+                        <p>طلب #ORD-0124 - تركيب أثاث</p>
+                        <span class="transaction-date">15 نوفمبر - 09:00 ص</span>
+                    </div>
+                    <div class="transaction-amount">
+                        <span class="amount positive">+200 دينار</span>
+                        <span class="status completed">مكتمل</span>
+                    </div>
+                </div>
+                
+                <div class="transaction-item pending">
+                    <div class="transaction-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="transaction-details">
+                        <h4>أرباح معلقة</h4>
+                        <p>طلب #ORD-0123 - تصليح كهرباء</p>
+                        <span class="transaction-date">14 نوفمبر - 05:30 م</span>
+                    </div>
+                    <div class="transaction-amount">
+                        <span class="amount pending">+180 دينار</span>
+                        <span class="status pending">معلق</span>
+                    </div>
+                </div>
+                
+                <div class="transaction-item income">
+                    <div class="transaction-icon">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                    <div class="transaction-details">
+                        <h4>مكافأة أداء</h4>
+                        <p>مكافأة التقييمات الممتازة</p>
+                        <span class="transaction-date">13 نوفمبر - 11:20 ص</span>
+                    </div>
+                    <div class="transaction-amount">
+                        <span class="amount positive">+100 دينار</span>
+                        <span class="status completed">مكتمل</span>
+                    </div>
+                </div>
+                
+                <div class="transaction-item income">
+                    <div class="transaction-icon">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                    <div class="transaction-details">
+                        <h4>إيداع رصيد</h4>
+                        <p>دفعة طلب #ORD-0122</p>
+                        <span class="transaction-date">12 نوفمبر - 03:45 م</span>
+                    </div>
+                    <div class="transaction-amount">
+                        <span class="amount positive">+420 دينار</span>
+                        <span class="status completed">مكتمل</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="load-more">
+                <button class="btn btn-outline" id="loadMoreBtn">
+                    <i class="fas fa-redo"></i>
+                    <span>تحميل المزيد</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- طرق السحب -->
+        <section class="withdrawal-methods">
+            <div class="section-header">
+                <h3>طرق السحب المتاحة</h3>
+                <button class="btn btn-outline" id="addMethodBtn">
+                    <i class="fas fa-plus"></i>
+                    <span>إضافة طريقة جديدة</span>
+                </button>
+            </div>
+            
+            <div class="methods-grid">
+                <div class="method-card primary">
+                    <div class="method-header">
+                        <div class="method-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <div class="method-info">
+                            <h4>البنك الأهلي</h4>
+                            <p>الحساب الجاري</p>
+                        </div>
+                        <div class="method-actions">
+                            <button class="btn-icon edit-method">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="method-details">
+                        <span class="account-number">SA03 8000 1234 5678 9012 3456</span>
+                        <span class="default-badge">افتراضي</span>
+                    </div>
+                </div>
+                
+                <div class="method-card">
+                    <div class="method-header">
+                        <div class="method-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="method-info">
+                            <h4>STC Pay</h4>
+                            <p>محفظة إلكترونية</p>
+                        </div>
+                        <div class="method-actions">
+                            <button class="btn-icon edit-method">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="method-details">
+                        <span class="account-number">05** *** 1234</span>
+                    </div>
+                </div>
+                
+                <div class="method-card">
+                    <div class="method-header">
+                        <div class="method-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div class="method-info">
+                            <h4>بطاقة ائتمان</h4>
+                            <p>مدى</p>
+                        </div>
+                        <div class="method-actions">
+                            <button class="btn-icon edit-method">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="method-details">
+                        <span class="account-number">45** **** **** 1234</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    
+
+    <script src="js/3amloon.js"></script>
+    <script src="js/wallet.js"></script>
+</body>
+</html>

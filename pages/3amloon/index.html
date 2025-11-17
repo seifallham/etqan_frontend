@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة العاملين - منصة إتقان</title>
+    <link rel="stylesheet" href="css/3amloon.css">
+    <link rel="stylesheet" href="css/3amloon-responsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+       <!-- شريط التنقل الجانبي -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-section">
+                <img src="../../img/etqan-logo.png" alt="شعار إتقان" class="logo">
+                <h1 class="site-name">إتقان</h1>
+            </div>
+            <!-- <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button> -->
+        </div>
+        
+        <nav class="sidebar-nav">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <img src="../../img/etqan-logo.png" alt="صورة العامل">
+                </div>
+                <div class="user-info">
+                    <h3>محمد أحمد</h3>
+                    <span>عامل محترف</span>
+                </div>
+                <div class="user-rating">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <span>4.7</span>
+                </div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li>
+                    <a href="index.html" class="nav-link active">
+                        <i class="fas fa-home"></i>
+                        <span>لوحة التحكم</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="schedule.html" class="nav-link">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>الجداول</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="wallet.html" class="nav-link">
+                        <i class="fas fa-wallet"></i>
+                        <span>المحفظة</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="profile.html" class="nav-link">
+                        <i class="fas fa-user-cog"></i>
+                        <span>الملف الشخصي</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <a href="../login/login.html" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>تسجيل الخروج</span>
+                </a>
+            </div>
+        </nav>
+    </aside>
+
+     <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <!-- شريط العنوان العلوي -->
+        <header class="content-header">
+            <div class="header-left">
+                <h2>لوحة التحكم</h2>
+                <p>مرحباً بعودتك، محمد! هذه ملخص أدائك اليوم.</p>
+            </div>
+            <div class="header-right">
+                <!-- زر الإشعارات المعدل -->
+                <button class="notification-bell" id="notificationBell">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count">3</span>
+                </button>
+                
+                <div class="online-status">
+                    <div class="status-indicator online"></div>
+                    <span>متصل</span>
+                </div>
+                
+                <!-- زر الوضع الليلي المتطور -->
+                <div class="theme-switcher">
+                    <input type="checkbox" id="theme-toggle" class="theme-checkbox">
+                    <label for="theme-toggle" class="theme-label">
+                        <i class="fas fa-moon"></i>
+                        <i class="fas fa-sun"></i>
+                        <!-- <span class="theme-ball"></span> -->
+                        <span class="theme-text">الوضع الليلي</span>
+                    </label>
+                </div>
+            </div>
+        </header>
+
+        <!-- بطاقات الإحصائيات -->
+        <section class="stats-cards">
+            <div class="stat-card">
+                <div class="stat-icon income">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>الأرباح اليوم</h3>
+                    <div class="stat-value">350 <span>دينار</span></div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>12% زيادة</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon orders">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>الطلبات النشطة</h3>
+                    <div class="stat-value">5</div>
+                    <div class="stat-change">
+                        <span>2 طلبات جديدة</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon rating">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>التقييم العام</h3>
+                    <div class="stat-value">4.7</div>
+                    <div class="rating-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon hours">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>ساعات العمل</h3>
+                    <div class="stat-value">6.5</div>
+                    <div class="stat-change">
+                        <span>هذا الأسبوع: 38 ساعة</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- محتوى اللوحة -->
+        <div class="dashboard-content">
+            <!-- الطلبات العاجلة -->
+            <section class="urgent-orders">
+                <div class="section-header">
+                    <h3>الطلبات العاجلة</h3>
+                    <a href="orders.html" class="view-all">عرض الكل <i class="fas fa-arrow-left"></i></a>
+                </div>
+                <div class="orders-list">
+                    <div class="order-item urgent">
+                        <div class="order-badge">عاجل</div>
+                        <div class="order-content">
+                            <h4>تصليح تسرب مياه عاجل</h4>
+                            <p class="order-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                حي النخيل، الرياض
+                            </p>
+                            <div class="order-meta">
+                                <span class="order-time">
+                                    <i class="fas fa-clock"></i>
+                                    خلال ساعتين
+                                </span>
+                                <span class="order-price">200 دينار</span>
+                            </div>
+                        </div>
+                        <div class="order-actions">
+                            <button class="btn btn-accept">قبول</button>
+                            <button class="btn btn-reject">رفض</button>
+                        </div>
+                    </div>
+                    
+                    <div class="order-item">
+                        <div class="order-content">
+                            <h4>تركيب أثاث مكتبي</h4>
+                            <p class="order-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                مركز المدينة، جدة
+                            </p>
+                            <div class="order-meta">
+                                <span class="order-time">
+                                    <i class="fas fa-clock"></i>
+                                    غداً 10:00 ص
+                                </span>
+                                <span class="order-price">350 دينار</span>
+                            </div>
+                        </div>
+                        <div class="order-actions">
+                            <button class="btn btn-accept">قبول</button>
+                            <button class="btn btn-reject">رفض</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- الجدول الزمني -->
+            <section class="schedule-section">
+                <div class="section-header">
+                    <h3>جدول المواعيد</h3>
+                    <div class="date-navigation">
+                        <button class="nav-btn"><i class="fas fa-chevron-right"></i></button>
+                        <span>اليوم - 15 نوفمبر</span>
+                        <button class="nav-btn"><i class="fas fa-chevron-left"></i></button>
+                    </div>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="time-slot">09:00 ص</div>
+                        <div class="appointment">
+                            <div class="appointment-details">
+                                <h4>تركيب أثاث منزلي</h4>
+                                <p>العميل: أحمد السعد</p>
+                                <span class="appointment-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    حي الصحافة
+                                </span>
+                            </div>
+                            <div class="appointment-status confirmed">
+                                <i class="fas fa-check-circle"></i>
+                                مؤكد
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="time-slot">02:00 م</div>
+                        <div class="appointment">
+                            <div class="appointment-details">
+                                <h4>تصليح كهرباء</h4>
+                                <p>العميل: فاطمة محمد</p>
+                                <span class="appointment-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    حي العليا
+                                </span>
+                            </div>
+                            <div class="appointment-status confirmed">
+                                <i class="fas fa-check-circle"></i>
+                                مؤكد
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="time-slot">05:00 م</div>
+                        <div class="appointment">
+                            <div class="appointment-details">
+                                <h4>صيانة تكييف</h4>
+                                <p>العميل: خالد الرشيد</p>
+                                <span class="appointment-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    حي الورود
+                                </span>
+                            </div>
+                            <div class="appointment-status pending">
+                                <i class="fas fa-clock"></i>
+                                في الانتظار
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- أداء الأسبوع -->
+            <section class="performance-section">
+                <div class="section-header">
+                    <h3>أداء الأسبوع</h3>
+                    <div class="period-selector">
+                        <select>
+                            <option>هذا الأسبوع</option>
+                            <option>الأسبوع الماضي</option>
+                            <option>هذا الشهر</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="performance-chart">
+                    <div class="chart-container">
+                        <!-- سيتم إضافة الرسم البياني هنا -->
+                        <div class="chart-placeholder">
+                            <div class="chart-bars">
+                                <div class="bar" style="height: 70%">
+                                    <span>السبت</span>
+                                </div>
+                                <div class="bar" style="height: 85%">
+                                    <span>الأحد</span>
+                                </div>
+                                <div class="bar" style="height: 60%">
+                                    <span>الإثنين</span>
+                                </div>
+                                <div class="bar" style="height: 90%">
+                                    <span>الثلاثاء</span>
+                                </div>
+                                <div class="bar" style="height: 75%">
+                                    <span>الأربعاء</span>
+                                </div>
+                                <div class="bar" style="height: 95%">
+                                    <span>الخميس</span>
+                                </div>
+                                <div class="bar" style="height: 80%">
+                                    <span>الجمعة</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="performance-stats">
+                        <div class="performance-item">
+                            <span class="stat-label">إجمالي الأرباح</span>
+                            <span class="stat-value">2,450 دينار</span>
+                        </div>
+                        <div class="performance-item">
+                            <span class="stat-label">الطلبات المكتملة</span>
+                            <span class="stat-value">18 طلب</span>
+                        </div>
+                        <div class="performance-item">
+                            <span class="stat-label">متوسط التقييم</span>
+                            <span class="stat-value">4.8 / 5</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم الإشعارات مع إضافة ID للوصول السريع -->
+        <section class="notifications-section" id="notifications-section">
+            <div class="section-header">
+                <h3>آخر الإشعارات</h3>
+                <a href="#" class="mark-all-read">تعيين الكل كمقروء</a>
+            </div>
+            <div class="notifications-list">
+                <div class="notification-item unread">
+                    <div class="notification-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="notification-content">
+                        <p>تم إيداع مبلغ 500 دينار في محفظتك</p>
+                        <span class="notification-time">منذ ساعتين</span>
+                    </div>
+                </div>
+                
+                <div class="notification-item">
+                    <div class="notification-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="notification-content">
+                        <p>حصلت على تقييم 5 نجوم من العميل أحمد</p>
+                        <span class="notification-time">منذ يوم</span>
+                    </div>
+                </div>
+                
+                <div class="notification-item">
+                    <div class="notification-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="notification-content">
+                        <p>تم تأكيد موعدك غداً في الساعة 9:00 ص</p>
+                        <span class="notification-time">منذ يومين</span>
+                    </div>
+                </div>
+                
+                <!-- إضافة المزيد من الإشعارات لتظهر أهمية التمرير -->
+                <div class="notification-item">
+                    <div class="notification-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="notification-content">
+                        <p>طلب جديد: تصليح كهرباء في حي العليا</p>
+                        <span class="notification-time">منذ 3 أيام</span>
+                    </div>
+                </div>
+                
+                <div class="notification-item">
+                    <div class="notification-icon">
+                        <i class="fas fa-comment"></i>
+                    </div>
+                    <div class="notification-content">
+                        <p>رسالة جديدة من العميل فاطمة</p>
+                        <span class="notification-time">منذ 4 أيام</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/3amloon.js"></script>
+</body>
+</html>

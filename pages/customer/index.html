@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طلب خدمة - منصة إتقان</title>
+    <link rel="stylesheet" href="css/customer.css">
+    <link rel="stylesheet" href="css/customer-responsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+</head>
+<body>
+    <!-- رأس الصفحة -->
+    <header class="client-header">
+        <div class="client-container">
+            <div class="logo-section">
+                <img src="../../img/etqan-logo.png" alt="شعار إتقان" class="logo">
+                <h1 class="site-name">إتقان</h1>
+            </div>
+            <nav class="client-nav">
+                <ul>
+                    <li><a href="../../index.html">الرئيسية</a></li>
+                    <li><a href="#" class="active">طلب خدمة</a></li>
+                    <li><a href="orders.html">طلباتي</a></li>
+                    <li><a href="wallet.html">محفظتي</a></li>
+                    <li><a href="profile.html">الملف الشخصي</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button id="theme-toggle" class="theme-toggle" aria-label="تبديل الوضع الليلي">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="user-menu">
+                    <button class="user-btn">
+                        <i class="fas fa-user-circle"></i>
+                        <span>اسم العميل</span>
+                    </button>
+                </div>
+            </div>
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- محتوى الصفحة -->
+    <main class="client-main">
+        <!-- خريطة جوجل (خلفية) -->
+        <div class="map-container">
+            <div id="map"></div>
+            <div class="map-controls">
+                <button class="map-btn" id="locateBtn">
+                    <i class="fas fa-location-arrow"></i>
+                </button>
+                <button class="map-btn" id="zoomInBtn">
+                    <i class="fas fa-plus"></i>
+                </button>
+                <button class="map-btn" id="zoomOutBtn">
+                    <i class="fas fa-minus"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- بطاقات الخدمات -->
+        <div class="services-container">
+            <div class="services-header">
+                <h2 class="services-title">اختر نوع الخدمة المطلوبة</h2>
+                <div class="services-indicator">
+                    <span class="indicator-dot active"></span>
+                    <span class="indicator-dot"></span>
+                    <span class="indicator-dot"></span>
+                </div>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card" data-service="plumbing">
+                    <div class="service-icon">
+                        <i class="fas fa-faucet"></i>
+                    </div>
+                    <h3>السباكة</h3>
+                    <p>جميع أعمال السباكة المنزلية والتجارية</p>
+                </div>
+                <div class="service-card" data-service="electrical">
+                    <div class="service-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>الكهرباء</h3>
+                    <p>تركيب وإصلاح جميع الأعمال الكهربائية</p>
+                </div>
+                <div class="service-card" data-service="painting">
+                    <div class="service-icon">
+                        <i class="fas fa-paint-roller"></i>
+                    </div>
+                    <h3>الدهان</h3>
+                    <p>أعمال الدهان والديكورات المنزلية</p>
+                </div>
+                <div class="service-card" data-service="carpentry">
+                    <div class="service-icon">
+                        <i class="fas fa-hammer"></i>
+                    </div>
+                    <h3>النجارة</h3>
+                    <p>أعمال النجارة والأثاث المنزلي</p>
+                </div>
+                <div class="service-card" data-service="maintenance">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>الصيانة</h3>
+                    <p>صيانة الأجهزة والمركبات والمعدات</p>
+                </div>
+                <div class="service-card" data-service="cleaning">
+                    <div class="service-icon">
+                        <i class="fas fa-broom"></i>
+                    </div>
+                    <h3>التنظيف</h3>
+                    <p>خدمات التنظيف المنزلي والتجاري</p>
+                </div>
+            </div>
+            
+            <div class="services-actions">
+                <button class="btn btn-primary request-btn" id="requestBtn" disabled>
+                    <i class="fas fa-paper-plane"></i>
+                    اطلب الآن أقرب عامل
+                </button>
+            </div>
+        </div>
+
+        <!-- نموذج تفاصيل الخدمة -->
+        <div class="service-details-overlay" id="serviceDetailsOverlay">
+            <div class="service-details-container">
+                <div class="service-details-header">
+                    <h2 id="serviceDetailsTitle">تفاصيل الخدمة</h2>
+                    <button class="close-btn" id="closeDetailsBtn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <form class="service-details-form" id="serviceDetailsForm">
+                    <input type="hidden" id="selectedService" name="service">
+                    
+                    <div class="form-section">
+                        <h3>تصنيف العمل</h3>
+                        <div class="work-type-selector">
+                            <label class="work-type-option">
+                                <input type="radio" name="workType" value="light" required>
+                                <div class="option-content">
+                                    <i class="fas fa-star"></i>
+                                    <span>أعمال خفيفة</span>
+                                    <small>مهام بسيطة وسريعة</small>
+                                </div>
+                            </label>
+                            <label class="work-type-option">
+                                <input type="radio" name="workType" value="medium" required>
+                                <div class="option-content">
+                                    <i class="fas fa-star-half-alt"></i>
+                                    <span>أعمال متوسطة</span>
+                                    <small>مهام تحتاج وقت متوسط</small>
+                                </div>
+                            </label>
+                            <label class="work-type-option">
+                                <input type="radio" name="workType" value="heavy" required>
+                                <div class="option-content">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <span>أعمال ثقيلة</span>
+                                    <small>مهام معقدة وتحتاج وقت</small>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3>وصف العمل</h3>
+                        <div class="form-group">
+                            <textarea id="workDescription" name="workDescription" rows="4" 
+                                      placeholder="صف العمل المطلوب بالتفصيل..." required></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3>توثيق العمل (صور)</h3>
+                        <div class="file-upload-container">
+                            <input type="file" id="workPhotos" name="workPhotos" accept="image/*" multiple>
+                            <label for="workPhotos" class="file-upload-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>اختر الصور للمساعدة في فهم العمل</span>
+                                <small>يمكنك اختيار أكثر من صورة</small>
+                            </label>
+                            <div class="file-preview" id="filePreview"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3>تفاصيل إضافية</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="urgency">درجة الاستعجال</label>
+                                <select id="urgency" name="urgency">
+                                    <option value="normal">عادي</option>
+                                    <option value="urgent">عاجل</option>
+                                    <option value="very-urgent">عاجل جداً</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="budget">الميزانية المتوقعة (اختياري)</label>
+                                <input type="number" id="budget" name="budget" placeholder="المبلغ بالدينار">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" id="saveDetailsBtn">
+                            <i class="fas fa-save"></i>
+                            حفظ
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                            إرسال الطلب
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- رسالة تأكيد -->
+        <div class="confirmation-overlay" id="confirmationOverlay">
+            <div class="confirmation-container">
+                <div class="confirmation-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>تم إرسال الطلب بنجاح!</h2>
+                <p>سنقوم بتوجيه طلبك لأقرب عامل متاح وسيتم التواصل معك خلال دقائق</p>
+                <div class="confirmation-actions">
+                    <button class="btn btn-primary" id="closeConfirmationBtn">
+                        حسناً
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="js/customer.js"></script>
+</body>
+</html>

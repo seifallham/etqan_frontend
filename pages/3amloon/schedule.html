@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الجداول - منصة إتقان</title>
+    <link rel="stylesheet" href="css/3amloon.css">
+    <link rel="stylesheet" href="css/3amloon-responsive.css">
+    <link rel="stylesheet" href="css/schedule.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- شريط التنقل الجانبي -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-section">
+                <img src="../../img/etqan-logo.png" alt="شعار إتقان" class="logo">
+                <h1 class="site-name">إتقان</h1>
+            </div>
+            <!-- <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button> -->
+        </div>
+        
+        <nav class="sidebar-nav">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <img src="../../img/etqan-logo.png" alt="صورة العامل">
+                </div>
+                <div class="user-info">
+                    <h3>محمد أحمد</h3>
+                    <span>عامل محترف</span>
+                </div>
+                <div class="user-rating">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <span>4.7</span>
+                </div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li>
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        <span>لوحة التحكم</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="schedule.html" class="nav-link active">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>الجداول</span>
+                        <span class="badge">8</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="wallet.html" class="nav-link">
+                        <i class="fas fa-wallet"></i>
+                        <span>المحفظة</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="profile.html" class="nav-link">
+                        <i class="fas fa-user-cog"></i>
+                        <span>الملف الشخصي</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <a href="../login/login.html" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>تسجيل الخروج</span>
+                </a>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <!-- شريط العنوان العلوي -->
+        <header class="content-header fixed-header">
+            <div class="header-left">
+                <h2>الجداول والمواعيد</h2>
+                <p>إدارة مواعيدك ومراجعة جدول العمل الأسبوعي</p>
+            </div>
+            <div class="header-right">
+                <!-- <button class="notification-bell" id="notificationBell">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count">3</span>
+                </button> -->
+                
+                <div class="online-status">
+                    <div class="status-indicator online"></div>
+                    <span>متصل</span>
+                </div>
+                
+                <div class="theme-switcher">
+                    <input type="checkbox" id="theme-toggle" class="theme-checkbox">
+                    <label for="theme-toggle" class="theme-label">
+                        <i class="fas fa-moon"></i>
+                        <i class="fas fa-sun"></i>
+                        <!-- <span class="theme-ball"></span> -->
+                        <span class="theme-text">الوضع الليلي</span>
+                    </label>
+                </div>
+            </div>
+        </header>
+
+        <!-- أدوات التحكم في الجدول -->
+        <section class="schedule-controls">
+            <div class="controls-container">
+                <div class="date-navigation">
+                    <button class="nav-btn" id="prevWeek">
+                        <i class="fas fa-chevron-right"></i>
+                        <span>الأسبوع الماضي</span>
+                    </button>
+                    
+                    <div class="current-period">
+                        <h3>الأسبوع الحالي</h3>
+                        <p>15 - 21 نوفمبر 2023</p>
+                    </div>
+                    
+                    <button class="nav-btn" id="nextWeek">
+                        <span>الأسبوع القادم</span>
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                </div>
+                
+                <div class="view-options">
+                    <button class="view-btn active" data-view="week">
+                        <i class="fas fa-calendar-week"></i>
+                        <span>عرض أسبوعي</span>
+                    </button>
+                    <button class="view-btn" data-view="day">
+                        <i class="fas fa-calendar-day"></i>
+                        <span>عرض يومي</span>
+                    </button>
+                    <button class="btn btn-primary" id="addSchedule">
+                        <i class="fas fa-plus"></i>
+                        <span>إضافة موعد</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- الجدول الأسبوعي -->
+        <section class="weekly-schedule">
+            <div class="schedule-header">
+                <div class="day-header">الأحد</div>
+                <div class="day-header">الإثنين</div>
+                <div class="day-header">الثلاثاء</div>
+                <div class="day-header">الأربعاء</div>
+                <div class="day-header">الخميس</div>
+                <div class="day-header">الجمعة</div>
+                <div class="day-header">السبت</div>
+            </div>
+            
+            <div class="schedule-grid">
+                <!-- يوم الأحد -->
+                <div class="day-column">
+                    <div class="date-badge">15 نوف</div>
+                    <div class="appointments-list">
+                        <div class="appointment-card morning">
+                            <div class="appointment-time">08:00 ص</div>
+                            <div class="appointment-details">
+                                <h4>تركيب أثاث منزلي</h4>
+                                <p class="client-name">العميل: أحمد السعد</p>
+                                <p class="appointment-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    حي الصحافة، الرياض
+                                </p>
+                            </div>
+                            <div class="appointment-status confirmed">
+                                <i class="fas fa-check-circle"></i>
+                                <span>مؤكد</span>
+                            </div>
+                        </div>
+                        
+                        <div class="appointment-card afternoon">
+                            <div class="appointment-time">02:00 م</div>
+                            <div class="appointment-details">
+                                <h4>تصليح كهرباء</h4>
+                                <p class="client-name">العميل: فاطمة محمد</p>
+                                <p class="appointment-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    حي العليا، الرياض
+                                </p>
+                            </div>
+                            <div class="appointment-status confirmed">
+                                <i class="fas fa-check-circle"></i>
+                                <span>مؤكد</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- يوم الإثنين -->
+                <div class="day-column">
+                    <div class="date-badge">16 نوف</div>
+                    <div class="appointments-list">
+                        <div class="appointment-card morning">
+                            <div class="appointment-time">09:00 ص</div>
+                            <div class="appointment-details">
+                                <h4>صيانة تكييف</h4>
+                                <p class="client-name">العميل: خالد الرشيد</p>
+                                <p class="appointment-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    حي الورود، الرياض
+                                </p>
+                            </div>
+                            <div class="appointment-status pending">
+                                <i class="fas fa-clock"></i>
+                                <span>في الانتظار</span>
+                            </div>
+                        </div>
+                        
+                        <div class="appointment-card evening">
+                            <div class="appointment-time">05:00 م</div>
+                            <div class="appointment-details">
+                                <h4>تركيب ستائر</h4>
+                                <p class="client-name">العميل: سارة أحمد</p>
+                                <p class="appointment-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    حي النخيل، الرياض
+                                </p>
+                            </div>
+                            <div class="appointment-status confirmed">
+                                <i class="fas fa-check-circle"></i>
+                                <span>مؤكد</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- يوم الثلاثاء -->
+                <div class="day-column">
+                    <div class="date-badge">17 نوف</div>
+                    <div class="appointments-list">
+                        <div class="appointment-card morning">
+                            <div class="appointment-time">10:00 ص</div>
+                            <div class="appointment-details">
+                                <h4>دهان غرفة</h4>
+                                <p class="client-name">العميل: عبدالله محمد</p>
+                                <p class="appointment-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    حي الملز، الرياض
+                                </p>
+                            </div>
+                            <div class="appointment-status confirmed">
+                                <i class="fas fa-check-circle"></i>
+                                <span>مؤكد</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- يوم الأربعاء -->
+                <div class="day-column">
+                    <div class="date-badge">18 نوف</div>
+                    <div class="appointments-list">
+                        <div class="appointment-card full-day">
+                            <div class="appointment-time">طوال اليوم</div>
+                            <div class="appointment-details">
+                                <h4>مشروع تجديد شقة</h4>
+                                <p class="client-name">العميل: شركة التقنية</p>
+                                <p class="appointment-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    مركز الأعمال، الرياض
+                                </p>
+                            </div>
+                            <div class="appointment-status confirmed">
+                                <i class="fas fa-check-circle"></i>
+                                <span>مؤكد</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- يوم الخميس -->
+                <div class="day-column">
+                    <div class="date-badge">19 نوف</div>
+                    <div class="appointments-list">
+                        <div class="appointment-card morning">
+                            <div class="appointment-time">08:30 ص</div>
+                            <div class="appointment-details">
+                                <h4>إصلاح سباكة</h4>
+                                <p class="client-name">العميل: ليلى أحمد</p>
+                                <p class="appointment-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    حي العقيق، الرياض
+                                </p>
+                            </div>
+                            <div class="appointment-status pending">
+                                <i class="fas fa-clock"></i>
+                                <span>في الانتظار</span>
+                            </div>
+                        </div>
+                        
+                        <div class="appointment-card afternoon">
+                            <div class="appointment-time">01:00 م</div>
+                            <div class="appointment-details">
+                                <h4>تركيب أرفف</h4>
+                                <p class="client-name">العميل: ناصر الخالد</p>
+                                <p class="appointment-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    حي السليمانية، الرياض
+                                </p>
+                            </div>
+                            <div class="appointment-status confirmed">
+                                <i class="fas fa-check-circle"></i>
+                                <span>مؤكد</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- يوم الجمعة -->
+                <div class="day-column">
+                    <div class="date-badge">20 نوف</div>
+                    <div class="appointments-list">
+                        <div class="appointment-card morning">
+                            <div class="appointment-time">11:00 ص</div>
+                            <div class="appointment-details">
+                                <h4>صيانة عامة</h4>
+                                <p class="client-name">العميل: بدر عبدالله</p>
+                                <p class="appointment-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    حي الازدهار، الرياض
+                                </p>
+                            </div>
+                            <div class="appointment-status confirmed">
+                                <i class="fas fa-check-circle"></i>
+                                <span>مؤكد</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- يوم السبت -->
+                <div class="day-column">
+                    <div class="date-badge">21 نوف</div>
+                    <div class="appointments-list">
+                        <div class="appointment-card free-day">
+                            <div class="appointment-details">
+                                <h4>يوم إجازة</h4>
+                                <p>لا توجد مواعيد مجدولة</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- الإحصائيات السريعة -->
+        <section class="schedule-stats">
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>المواعيد المؤكدة</h3>
+                        <div class="stat-value">8</div>
+                        <div class="stat-label">هذا الأسبوع</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>ساعات العمل</h3>
+                        <div class="stat-value">32</div>
+                        <div class="stat-label">متوقعة هذا الأسبوع</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>الأرباح المتوقعة</h3>
+                        <div class="stat-value">2,150 <span>دينار</span></div>
+                        <div class="stat-label">من المواعيد المؤكدة</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>متوسط الوقت</h3>
+                        <div class="stat-value">3.2 <span>ساعة</span></div>
+                        <div class="stat-label">لكل موعد</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- القادم قريباً -->
+        <section class="upcoming-appointments">
+            <div class="section-header">
+                <h3>المواعيد القادمة</h3>
+                <a href="#" class="view-all">عرض الكل <i class="fas fa-arrow-left"></i></a>
+            </div>
+            
+            <div class="appointments-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">
+                        <span class="day">غداً</span>
+                        <span class="date">16 نوفمبر</span>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="appointment-item">
+                            <div class="appointment-time">09:00 ص</div>
+                            <div class="appointment-info">
+                                <h4>صيانة تكييف - العميل خالد الرشيد</h4>
+                                <p class="location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    حي الورود، الرياض
+                                </p>
+                            </div>
+                            <div class="appointment-actions">
+                                <button class="btn btn-outline">
+                                    <i class="fas fa-directions"></i>
+                                    <span>الاتجاهات</span>
+                                </button>
+                                <button class="btn btn-primary">
+                                    <i class="fas fa-phone"></i>
+                                    <span>اتصال</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">
+                        <span class="day">بعد غد</span>
+                        <span class="date">17 نوفمبر</span>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="appointment-item">
+                            <div class="appointment-time">10:00 ص</div>
+                            <div class="appointment-info">
+                                <h4>دهان غرفة - العميل عبدالله محمد</h4>
+                                <p class="location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    حي الملز، الرياض
+                                </p>
+                            </div>
+                            <div class="appointment-actions">
+                                <button class="btn btn-outline">
+                                    <i class="fas fa-directions"></i>
+                                    <span>الاتجاهات</span>
+                                </button>
+                                <button class="btn btn-primary">
+                                    <i class="fas fa-phone"></i>
+                                    <span>اتصال</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- نافذة إضافة موعد -->
+    <div class="modal-overlay" id="addScheduleModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3>إضافة موعد جديد</h3>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <form class="schedule-form">
+                    <div class="form-group">
+                        <label for="appointmentTitle">عنوان الموعد</label>
+                        <input type="text" id="appointmentTitle" placeholder="مثال: تركيب أثاث منزلي" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="appointmentDate">التاريخ</label>
+                            <input type="date" id="appointmentDate" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="appointmentTime">الوقت</label>
+                            <input type="time" id="appointmentTime" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="clientName">اسم العميل</label>
+                        <input type="text" id="clientName" placeholder="اسم العميل" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="appointmentLocation">الموقع</label>
+                        <input type="text" id="appointmentLocation" placeholder="عنوان العميل" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="appointmentNotes">ملاحظات إضافية</label>
+                        <textarea id="appointmentNotes" placeholder="أي ملاحظات أو تفاصيل إضافية..." rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" id="cancelSchedule">إلغاء</button>
+                        <button type="submit" class="btn btn-primary">حفظ الموعد</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/3amloon.js"></script>
+    <script src="js/schedule.js"></script>
+</body>
+</html>

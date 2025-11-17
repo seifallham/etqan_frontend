@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محفظتي - منصة إتقان</title>
+    <link rel="stylesheet" href="css/customer.css">
+    <link rel="stylesheet" href="css/wallet.css">
+    <link rel="stylesheet" href="css/customer-responsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- رأس الصفحة -->
+    <header class="client-header">
+        <div class="client-container">
+            <div class="logo-section">
+                <img src="../../img/etqan-logo.png" alt="شعار إتقان" class="logo">
+                <h1 class="site-name">إتقان</h1>
+            </div>
+            <nav class="client-nav">
+                <ul>
+                    <li><a href="../../index.html">الرئيسية</a></li>
+                    <li><a href="index.html">طلب خدمة</a></li>
+                    <li><a href="orders.html">طلباتي</a></li>
+                    <li><a href="wallet.html" class="active">محفظتي</a></li>
+                    <li><a href="profile.html">الملف الشخصي</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button id="theme-toggle" class="theme-toggle" aria-label="تبديل الوضع الليلي">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="user-menu">
+                    <button class="user-btn">
+                        <i class="fas fa-user-circle"></i>
+                        <span>اسم العميل</span>
+                    </button>
+                </div>
+            </div>
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- محتوى الصفحة -->
+    <main class="wallet-main">
+        <div class="client-container">
+            <div class="page-header">
+                <h1 class="page-title">محفظتي</h1>
+                <p class="page-subtitle">إدارة رصيدك وتتبع معاملاتك المالية</p>
+            </div>
+
+            <!-- بطاقة الرصيد -->
+            <div class="balance-card">
+                <div class="balance-info">
+                    <div class="balance-label">الرصيد المتاح</div>
+                    <div class="balance-amount">150.75 <span>دينار</span></div>
+                    <div class="balance-details">
+                        <div class="detail-item">
+                            <span class="label">الرصيد المحجوز:</span>
+                            <span class="value">45.00 دينار</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">الرصيد الكلي:</span>
+                            <span class="value">195.75 دينار</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="balance-actions">
+                    <button class="btn btn-primary" id="addFundsBtn">
+                        <i class="fas fa-plus-circle"></i>
+                        إضافة رصيد
+                    </button>
+                    <button class="btn btn-outline" id="withdrawBtn">
+                        <i class="fas fa-download"></i>
+                        سحب رصيد
+                    </button>
+                </div>
+            </div>
+
+            <!-- إحصائيات سريعة -->
+            <div class="wallet-stats">
+                <div class="stat-card">
+                    <div class="stat-icon income">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value">875.50 دينار</div>
+                        <div class="stat-label">إجمالي الإيداعات</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon expense">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value">724.75 دينار</div>
+                        <div class="stat-label">إجمالي المشتريات</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon transactions">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value">28</div>
+                        <div class="stat-label">عدد المعاملات</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- تصفية المعاملات -->
+            <div class="transactions-filter">
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">جميع المعاملات</button>
+                    <button class="filter-tab" data-filter="income">الإيداعات</button>
+                    <button class="filter-tab" data-filter="expense">المدفوعات</button>
+                </div>
+                <div class="filter-period">
+                    <select id="periodSelect">
+                        <option value="all">كل الفترات</option>
+                        <option value="today">اليوم</option>
+                        <option value="week">أسبوع</option>
+                        <option value="month">شهر</option>
+                        <option value="year">سنة</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- قائمة المعاملات -->
+            <div class="transactions-section">
+                <h2 class="section-title">سجل المعاملات</h2>
+                <div class="transactions-list" id="transactionsList">
+                    <!-- معاملة إيداع -->
+                    <div class="transaction-item income" data-date="2023-11-15">
+                        <div class="transaction-icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <div class="transaction-details">
+                            <h3 class="transaction-title">إيداع عبر البطاقة</h3>
+                            <p class="transaction-date">15 نوفمبر 2023 - 10:30 صباحاً</p>
+                            <span class="transaction-id">#TXN-7832</span>
+                        </div>
+                        <div class="transaction-amount positive">
+                            +50.00 دينار
+                        </div>
+                    </div>
+
+                    <!-- معاملة دفع -->
+                    <div class="transaction-item expense" data-date="2023-11-14">
+                        <div class="transaction-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="transaction-details">
+                            <h3 class="transaction-title">دفع لخدمة السباكة</h3>
+                            <p class="transaction-date">14 نوفمبر 2023 - 02:15 مساءً</p>
+                            <span class="transaction-id">#TXN-7831</span>
+                        </div>
+                        <div class="transaction-amount negative">
+                            -35.00 دينار
+                        </div>
+                    </div>
+
+                    <!-- معاملة إيداع -->
+                    <div class="transaction-item income" data-date="2023-11-12">
+                        <div class="transaction-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="transaction-details">
+                            <h3 class="transaction-title">تحويل بنكي</h3>
+                            <p class="transaction-date">12 نوفمبر 2023 - 09:45 صباحاً</p>
+                            <span class="transaction-id">#TXN-7830</span>
+                        </div>
+                        <div class="transaction-amount positive">
+                            +100.00 دينار
+                        </div>
+                    </div>
+
+                    <!-- معاملة دفع -->
+                    <div class="transaction-item expense" data-date="2023-11-10">
+                        <div class="transaction-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="transaction-details">
+                            <h3 class="transaction-title">دفع لخدمة الكهرباء</h3>
+                            <p class="transaction-date">10 نوفمبر 2023 - 04:20 مساءً</p>
+                            <span class="transaction-id">#TXN-7829</span>
+                        </div>
+                        <div class="transaction-amount negative">
+                            -60.00 دينار
+                        </div>
+                    </div>
+
+                    <!-- معاملة دفع -->
+                    <div class="transaction-item expense" data-date="2023-11-08">
+                        <div class="transaction-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="transaction-details">
+                            <h3 class="transaction-title">دفع لخدمة التنظيف</h3>
+                            <p class="transaction-date">8 نوفمبر 2023 - 11:00 صباحاً</p>
+                            <span class="transaction-id">#TXN-7828</span>
+                        </div>
+                        <div class="transaction-amount negative">
+                            -45.00 دينار
+                        </div>
+                    </div>
+
+                    <!-- معاملة إيداع -->
+                    <div class="transaction-item income" data-date="2023-11-05">
+                        <div class="transaction-icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <div class="transaction-details">
+                            <h3 class="transaction-title">إيداع عبر البطاقة</h3>
+                            <p class="transaction-date">5 نوفمبر 2023 - 03:30 مساءً</p>
+                            <span class="transaction-id">#TXN-7827</span>
+                        </div>
+                        <div class="transaction-amount positive">
+                            +75.00 دينار
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- نافذة إضافة الرصيد -->
+    <div class="modal-overlay" id="addFundsModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2>إضافة رصيد إلى المحفظة</h2>
+                <button class="close-btn" id="closeAddFundsBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="add-funds-form" id="addFundsForm">
+                    <div class="form-group">
+                        <label for="amount">المبلغ (دينار)</label>
+                        <input type="number" id="amount" name="amount" min="5" max="1000" step="0.01" placeholder="0.00" required>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3>طريقة الدفع</h3>
+                        <div class="payment-methods">
+                            <label class="payment-method">
+                                <input type="radio" name="paymentMethod" value="card" required checked>
+                                <div class="method-content">
+                                    <i class="fas fa-credit-card"></i>
+                                    <span>البطاقة المصرفية</span>
+                                </div>
+                            </label>
+                            <label class="payment-method">
+                                <input type="radio" name="paymentMethod" value="bank" required>
+                                <div class="method-content">
+                                    <i class="fas fa-university"></i>
+                                    <span>التحويل البنكي</span>
+                                </div>
+                            </label>
+                            <label class="payment-method">
+                                <input type="radio" name="paymentMethod" value="wallet" required>
+                                <div class="method-content">
+                                    <i class="fas fa-wallet"></i>
+                                    <span>محفظة إلكترونية</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" id="cancelAddFundsBtn">
+                            إلغاء
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-check-circle"></i>
+                            تأكيد الإيداع
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة سحب الرصيد -->
+    <div class="modal-overlay" id="withdrawModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2>سحب رصيد من المحفظة</h2>
+                <button class="close-btn" id="closeWithdrawBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="withdraw-form" id="withdrawForm">
+                    <div class="form-group">
+                        <label for="withdrawAmount">المبلغ (دينار)</label>
+                        <input type="number" id="withdrawAmount" name="amount" min="10" max="150" step="0.01" placeholder="0.00" required>
+                        <small class="form-hint">الحد الأدنى للسحب: 10 دينار</small>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3>طريقة السحب</h3>
+                        <div class="withdraw-methods">
+                            <label class="withdraw-method">
+                                <input type="radio" name="withdrawMethod" value="bank" required checked>
+                                <div class="method-content">
+                                    <i class="fas fa-university"></i>
+                                    <span>حساب بنكي</span>
+                                </div>
+                            </label>
+                            <label class="withdraw-method">
+                                <input type="radio" name="withdrawMethod" value="wallet" required>
+                                <div class="method-content">
+                                    <i class="fas fa-wallet"></i>
+                                    <span>محفظة إلكترونية</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" id="cancelWithdrawBtn">
+                            إلغاء
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-check-circle"></i>
+                            تأكيد السحب
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/customer.js"></script>
+    <script src="js/wallet.js"></script>
+</body>
+</html>

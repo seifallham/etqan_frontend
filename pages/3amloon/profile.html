@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملف الشخصي - منصة إتقان</title>
+    <link rel="stylesheet" href="css/3amloon.css">
+    <link rel="stylesheet" href="css/3amloon-responsive.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- شريط التنقل الجانبي -->
+    <aside class="sidebar fixed-sidebar">
+        <div class="sidebar-header">
+            <div class="logo-section">
+                <img src="../../img/etqan-logo.png" alt="شعار إتقان" class="logo">
+                <h1 class="site-name">إتقان</h1>
+            </div>
+            <!-- <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button> -->
+        </div>
+        
+        <nav class="sidebar-nav">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <img src="../../img/etqan-logo.png" alt="صورة العامل">
+                </div>
+                <div class="user-info">
+                    <h3>محمد أحمد</h3>
+                    <span>عامل محترف</span>
+                </div>
+                <div class="user-rating">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <span>4.7</span>
+                </div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li>
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        <span>لوحة التحكم</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="schedule.html" class="nav-link">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>الجداول</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="wallet.html" class="nav-link">
+                        <i class="fas fa-wallet"></i>
+                        <span>المحفظة</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="profile.html" class="nav-link active">
+                        <i class="fas fa-user-cog"></i>
+                        <span>الملف الشخصي</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <a href="../login/login.html" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>تسجيل الخروج</span>
+                </a>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <!-- شريط العنوان العلوي -->
+        <header class="content-header fixed-header">
+            <div class="header-left">
+                <h2>الملف الشخصي</h2>
+                <p>إدارة معلوماتك الشخصية وإعدادات الحساب</p>
+            </div>
+            <div class="header-right">
+                <!-- <button class="notification-bell" id="notificationBell">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count">2</span>
+                </button> -->
+                
+                <div class="online-status">
+                    <div class="status-indicator online"></div>
+                    <span>متصل</span>
+                </div>
+                
+                <div class="theme-switcher">
+                    <input type="checkbox" id="theme-toggle" class="theme-checkbox">
+                    <label for="theme-toggle" class="theme-label">
+                        <i class="fas fa-moon"></i>
+                        <i class="fas fa-sun"></i>
+                        <!-- <span class="theme-ball"></span> -->
+                        <span class="theme-text">الوضع الليلي</span>
+                    </label>
+                </div>
+            </div>
+        </header>
+
+        <!-- محتوى الملف الشخصي -->
+        <div class="profile-content">
+            <!-- البطاقة الشخصية -->
+            <section class="profile-card">
+                <div class="profile-header">
+                    <div class="avatar-section">
+                        <div class="avatar-container">
+                            <img src="../../img/etqan-logo.png" alt="صورة العامل" class="profile-avatar">
+                            <button class="avatar-edit" id="editAvatar">
+                                <i class="fas fa-camera"></i>
+                            </button>
+                        </div>
+                        <div class="profile-info">
+                            <h2>محمد أحمد</h2>
+                            <p>عامل محترف في مجال السباكة والكهرباء</p>
+                            <div class="profile-stats">
+                                <div class="stat">
+                                    <span class="number">42</span>
+                                    <span class="label">طلبات مكتملة</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="number">4.7</span>
+                                    <span class="label">تقييم</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="number">3</span>
+                                    <span class="label">سنوات خبرة</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn btn-outline" id="editProfileBtn">
+                            <i class="fas fa-edit"></i>
+                            <span>تعديل الملف</span>
+                        </button>
+                        <button class="btn btn-primary" id="shareProfileBtn">
+                            <i class="fas fa-share-alt"></i>
+                            <span>مشاركة الملف</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="profile-details">
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="detail-content">
+                            <span class="label">البريد الإلكتروني</span>
+                            <span class="value">mohamed.ahmed@example.com</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="detail-content">
+                            <span class="label">رقم الهاتف</span>
+                            <span class="value">+966 55 123 4567</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="detail-content">
+                            <span class="label">الموقع</span>
+                            <span class="value">الرياض، المملكة العربية السعودية</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="detail-content">
+                            <span class="label">التخصصات</span>
+                            <div class="skills-list">
+                                <span class="skill-tag">السباكة</span>
+                                <span class="skill-tag">الكهرباء</span>
+                                <span class="skill-tag">الدهان</span>
+                                <span class="skill-tag">النجارة</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- التبويبات -->
+            <div class="profile-tabs">
+                <nav class="tabs-nav">
+                    <button class="tab-btn active" data-tab="info">المعلومات الشخصية</button>
+                    <button class="tab-btn" data-tab="work">المعلومات المهنية</button>
+                    <button class="tab-btn" data-tab="security">الأمان</button>
+                    <button class="tab-btn" data-tab="settings">الإعدادات</button>
+                </nav>
+                
+                <div class="tabs-content">
+                    <!-- تبويب المعلومات الشخصية -->
+                    <div class="tab-pane active" id="info-tab">
+                        <form class="profile-form">
+                            <div class="form-section">
+                                <h3>المعلومات الأساسية</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="firstName">الاسم الأول</label>
+                                        <input type="text" id="firstName" value="محمد" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="lastName">اسم العائلة</label>
+                                        <input type="text" id="lastName" value="أحمد" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="email">البريد الإلكتروني</label>
+                                        <input type="email" id="email" value="mohamed.ahmed@example.com" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="phone">رقم الهاتف</label>
+                                        <input type="tel" id="phone" value="+966551234567" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="location">الموقع</label>
+                                    <input type="text" id="location" value="الرياض، المملكة العربية السعودية" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h3>معلومات إضافية</h3>
+                                <div class="form-group">
+                                    <label for="bio">نبذة عنك</label>
+                                    <textarea id="bio" rows="4" placeholder="اكتب نبذة مختصرة عن خبراتك ومهاراتك...">فني محترف في مجال السباكة والكهرباء مع أكثر من 3 سنوات خبرة. متخصص في إصلاح الأعطال المنزلية وتركيب الأجهزة الكهربائية والسباكة.</textarea>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="birthDate">تاريخ الميلاد</label>
+                                        <input type="date" id="birthDate" value="1990-05-15">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="gender">الجنس</label>
+                                        <select id="gender">
+                                            <option value="male" selected>ذكر</option>
+                                            <option value="female">أنثى</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-outline" id="cancelEdit">إلغاء</button>
+                                <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- تبويب المعلومات المهنية -->
+                    <div class="tab-pane" id="work-tab">
+                        <form class="profile-form">
+                            <div class="form-section">
+                                <h3>المعلومات المهنية</h3>
+                                <div class="form-group">
+                                    <label for="jobTitle">المسمى الوظيفي</label>
+                                    <input type="text" id="jobTitle" value="عامل محترف" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="experience">سنوات الخبرة</label>
+                                    <select id="experience" required>
+                                        <option value="1">أقل من سنة</option>
+                                        <option value="2">سنة - سنتين</option>
+                                        <option value="3" selected>3 سنوات</option>
+                                        <option value="5">5 سنوات</option>
+                                        <option value="10">أكثر من 5 سنوات</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="hourlyRate">سعر الساعة (ريال سعودي)</label>
+                                    <input type="number" id="hourlyRate" value="80" min="50" max="500" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h3>التخصصات والمهارات</h3>
+                                <div class="form-group">
+                                    <label>مجالات التخصص</label>
+                                    <div class="skills-selector">
+                                        <div class="skill-option">
+                                            <input type="checkbox" id="plumbing" checked>
+                                            <label for="plumbing">السباكة</label>
+                                        </div>
+                                        <div class="skill-option">
+                                            <input type="checkbox" id="electricity" checked>
+                                            <label for="electricity">الكهرباء</label>
+                                        </div>
+                                        <div class="skill-option">
+                                            <input type="checkbox" id="painting" checked>
+                                            <label for="painting">الدهان</label>
+                                        </div>
+                                        <div class="skill-option">
+                                            <input type="checkbox" id="carpentry">
+                                            <label for="carpentry">النجارة</label>
+                                        </div>
+                                        <div class="skill-option">
+                                            <input type="checkbox" id="cleaning">
+                                            <label for="cleaning">التنظيف</label>
+                                        </div>
+                                        <div class="skill-option">
+                                            <input type="checkbox" id="ac">
+                                            <label for="ac">تكييف وتبريد</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="certifications">الشهادات والدورات</label>
+                                    <textarea id="certifications" rows="3" placeholder="اذكر الشهادات والدورات التي حصلت عليها...">- دورة في السلامة الكهربائية
+- شهادة في أساسيات السباكة المنزلية
+- دورة في تركيب الأجهزة الكهربائية</textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h3>ساعات العمل</h3>
+                                <div class="form-group">
+                                    <label>أيام العمل</label>
+                                    <div class="days-selector">
+                                        <div class="day-option">
+                                            <input type="checkbox" id="saturday" checked>
+                                            <label for="saturday">السبت</label>
+                                        </div>
+                                        <div class="day-option">
+                                            <input type="checkbox" id="sunday" checked>
+                                            <label for="sunday">الأحد</label>
+                                        </div>
+                                        <div class="day-option">
+                                            <input type="checkbox" id="monday" checked>
+                                            <label for="monday">الإثنين</label>
+                                        </div>
+                                        <div class="day-option">
+                                            <input type="checkbox" id="tuesday" checked>
+                                            <label for="tuesday">الثلاثاء</label>
+                                        </div>
+                                        <div class="day-option">
+                                            <input type="checkbox" id="wednesday" checked>
+                                            <label for="wednesday">الأربعاء</label>
+                                        </div>
+                                        <div class="day-option">
+                                            <input type="checkbox" id="thursday" checked>
+                                            <label for="thursday">الخميس</label>
+                                        </div>
+                                        <div class="day-option">
+                                            <input type="checkbox" id="friday">
+                                            <label for="friday">الجمعة</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="workStart">بداية الدوام</label>
+                                        <input type="time" id="workStart" value="08:00">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="workEnd">نهاية الدوام</label>
+                                        <input type="time" id="workEnd" value="17:00">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-outline" id="cancelWork">إلغاء</button>
+                                <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- تبويب الأمان -->
+                    <div class="tab-pane" id="security-tab">
+                        <form class="profile-form">
+                            <div class="form-section">
+                                <h3>تغيير كلمة المرور</h3>
+                                <div class="form-group">
+                                    <label for="currentPassword">كلمة المرور الحالية</label>
+                                    <input type="password" id="currentPassword" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="newPassword">كلمة المرور الجديدة</label>
+                                    <input type="password" id="newPassword" required>
+                                    <div class="password-strength">
+                                        <div class="strength-bar"></div>
+                                        <span class="strength-text">قوة كلمة المرور: ضعيفة</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="confirmPassword">تأكيد كلمة المرور الجديدة</label>
+                                    <input type="password" id="confirmPassword" required>
+                                </div>
+                                
+                                <div class="password-requirements">
+                                    <h4>متطلبات كلمة المرور:</h4>
+                                    <ul>
+                                        <li class="requirement met">8 أحرف على الأقل</li>
+                                        <li class="requirement">حرف كبير واحد على الأقل</li>
+                                        <li class="requirement">رقم واحد على الأقل</li>
+                                        <li class="requirement">رمز خاص واحد على الأقل</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h3>المصادقة الثنائية</h3>
+                                <div class="two-factor">
+                                    <div class="factor-info">
+                                        <h4>المصادقة الثنائية</h4>
+                                        <p>إضافة طبقة إضافية من الأمان لحسابك باستخدام تطبيق المصادقة</p>
+                                    </div>
+                                    <div class="factor-toggle">
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="twoFactor">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                        <span class="toggle-label">مفعل</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="two-factor-setup" id="twoFactorSetup" style="display: none;">
+                                    <div class="setup-steps">
+                                        <div class="step">
+                                            <h5>الخطوة 1: تثبيت تطبيق المصادقة</h5>
+                                            <p>قم بتثبيت تطبيق مثل Google Authenticator أو Microsoft Authenticator على هاتفك</p>
+                                        </div>
+                                        <div class="step">
+                                            <h5>الخطوة 2: مسح الرمز</h5>
+                                            <div class="qr-code">
+                                                <div class="qr-placeholder">
+                                                    <i class="fas fa-qrcode"></i>
+                                                    <p>مسح رمز QR</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="step">
+                                            <h5>الخطوة 3: أدخل الرمز</h5>
+                                            <div class="verification-code">
+                                                <input type="text" placeholder="أدخل الرمز المكون من 6 أرقام" maxlength="6">
+                                                <button class="btn btn-primary">تفعيل</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h3>جلسات النشاط</h3>
+                                <div class="sessions-list">
+                                    <div class="session-item current">
+                                        <div class="session-info">
+                                            <h5>هذه الجلسة</h5>
+                                            <p>متصفح Chrome - Windows • الرياض، السعودية</p>
+                                            <span class="session-time">بدأت منذ 2 ساعة</span>
+                                        </div>
+                                        <div class="session-status">
+                                            <span class="status-badge active">نشطة</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="session-item">
+                                        <div class="session-info">
+                                            <h5>جلسة سابقة</h5>
+                                            <p>متصفح Safari - iPhone • جدة، السعودية</p>
+                                            <span class="session-time">منذ 3 أيام</span>
+                                        </div>
+                                        <div class="session-actions">
+                                            <button class="btn-icon" title="إنهاء الجلسة">
+                                                <i class="fas fa-sign-out-alt"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="session-actions-global">
+                                    <button class="btn btn-outline" id="logoutAll">
+                                        <i class="fas fa-sign-out-alt"></i>
+                                        <span>تسجيل الخروج من جميع الأجهزة</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-outline" id="cancelSecurity">إلغاء</button>
+                                <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- تبويب الإعدادات -->
+                    <div class="tab-pane" id="settings-tab">
+                        <form class="profile-form">
+                            <div class="form-section">
+                                <h3>إعدادات الإشعارات</h3>
+                                <div class="notification-settings">
+                                    <div class="notification-item">
+                                        <div class="notification-info">
+                                            <h5>الإشعارات البريدية</h5>
+                                            <p>استلام إشعارات على البريد الإلكتروني حول الطلبات الجديدة والتحديثات</p>
+                                        </div>
+                                        <div class="notification-toggle">
+                                            <label class="toggle-switch">
+                                                <input type="checkbox" id="emailNotifications" checked>
+                                                <span class="toggle-slider"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="notification-item">
+                                        <div class="notification-info">
+                                            <h5>إشعارات الدفع</h5>
+                                            <p>استلام إشعارات عند استلام دفعات أو سحب أموال</p>
+                                        </div>
+                                        <div class="notification-toggle">
+                                            <label class="toggle-switch">
+                                                <input type="checkbox" id="paymentNotifications" checked>
+                                                <span class="toggle-slider"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="notification-item">
+                                        <div class="notification-info">
+                                            <h5>إشعارات التقييمات</h5>
+                                            <p>استلام إشعارات عند حصولك على تقييمات جديدة من العملاء</p>
+                                        </div>
+                                        <div class="notification-toggle">
+                                            <label class="toggle-switch">
+                                                <input type="checkbox" id="ratingNotifications" checked>
+                                                <span class="toggle-slider"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="notification-item">
+                                        <div class="notification-info">
+                                            <h5>إشعارات العروض</h5>
+                                            <p>استلام عروض وتخفيضات خاصة من المنصة</p>
+                                        </div>
+                                        <div class="notification-toggle">
+                                            <label class="toggle-switch">
+                                                <input type="checkbox" id="promoNotifications">
+                                                <span class="toggle-slider"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h3>إعدادات الخصوصية</h3>
+                                <div class="privacy-settings">
+                                    <div class="privacy-item">
+                                        <div class="privacy-info">
+                                            <h5>الملف الشخصي العام</h5>
+                                            <p>السماح للعملاء برؤية ملفك الشخصي وتقييماتك</p>
+                                        </div>
+                                        <div class="privacy-toggle">
+                                            <label class="toggle-switch">
+                                                <input type="checkbox" id="publicProfile" checked>
+                                                <span class="toggle-slider"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="privacy-item">
+                                        <div class="privacy-info">
+                                            <h5>إظهار الموقع</h5>
+                                            <p>إظهار موقعك الحالي للعملاء القريبين</p>
+                                        </div>
+                                        <div class="privacy-toggle">
+                                            <label class="toggle-switch">
+                                                <input type="checkbox" id="showLocation" checked>
+                                                <span class="toggle-slider"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="privacy-item">
+                                        <div class="privacy-info">
+                                            <h5>إظهار رقم الهاتف</h5>
+                                            <p>إظهار رقم هاتفك للعملاء بعد قبول الطلب</p>
+                                        </div>
+                                        <div class="privacy-toggle">
+                                            <label class="toggle-switch">
+                                                <input type="checkbox" id="showPhone" checked>
+                                                <span class="toggle-slider"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h3>إعدادات اللغة</h3>
+                                <div class="language-settings">
+                                    <div class="form-group">
+                                        <label for="language">لغة الواجهة</label>
+                                        <select id="language">
+                                            <option value="ar" selected>العربية</option>
+                                            <option value="en">English</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="timezone">المنطقة الزمنية</label>
+                                        <select id="timezone">
+                                            <option value="+3" selected>توقيت الرياض (UTC+3)</option>
+                                            <option value="+4">توقيت دبي (UTC+4)</option>
+                                            <option value="+2">توقيت القاهرة (UTC+2)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section danger-zone">
+                                <h3>منطقة الخطر</h3>
+                                <div class="danger-actions">
+                                    <div class="danger-item">
+                                        <div class="danger-info">
+                                            <h5>حذف الحساب</h5>
+                                            <p>حذف حسابك بشكل دائم وجميع البيانات المرتبطة به. لا يمكن التراجع عن هذا الإجراء.</p>
+                                        </div>
+                                        <button type="button" class="btn btn-danger" id="deleteAccount">
+                                            <i class="fas fa-trash"></i>
+                                            <span>حذف الحساب</span>
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="danger-item">
+                                        <div class="danger-info">
+                                            <h5>تعطيل الحساب مؤقتاً</h5>
+                                            <p>إخفاء ملفك الشخصي مؤقتاً وعدم استقبال طلبات جديدة</p>
+                                        </div>
+                                        <button type="button" class="btn btn-outline" id="deactivateAccount">
+                                            <i class="fas fa-pause"></i>
+                                            <span>تعطيل مؤقت</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-outline" id="cancelSettings">إلغاء</button>
+                                <button type="submit" class="btn btn-primary">حفظ الإعدادات</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- نافذة تحميل الصورة -->
+    <div class="modal-overlay" id="avatarModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3>تغيير الصورة الشخصية</h3>
+                <button class="modal-close" id="closeAvatarModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="avatar-upload">
+                    <div class="upload-area" id="uploadArea">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h4>اسحب وأفلت الصورة هنا</h4>
+                        <p>أو انقر لاختيار صورة</p>
+                        <input type="file" id="avatarInput" accept="image/*" style="display: none;">
+                    </div>
+                    
+                    <div class="avatar-preview" id="avatarPreview" style="display: none;">
+                        <img id="previewImage" src="" alt="معاينة الصورة">
+                    </div>
+                    
+                    <div class="avatar-actions" id="avatarActions" style="display: none;">
+                        <button class="btn btn-outline" id="cancelUpload">إلغاء</button>
+                        <button class="btn btn-primary" id="saveAvatar">حفظ الصورة</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تأكيد حذف الحساب -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal-container">
+            <div class="modal-header danger">
+                <h3>حذف الحساب</h3>
+                <button class="modal-close" id="closeDeleteModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="delete-warning">
+                    <div class="warning-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h4>هل أنت متأكد من حذف حسابك؟</h4>
+                    <p>هذا الإجراء لا يمكن التراجع عنه. سيتم حذف جميع بياناتك بشكل دائم، بما في ذلك:</p>
+                    <ul>
+                        <li>جميع الطلبات والسجلات</li>
+                        <li>التقييمات والمراجعات</li>
+                        <li>رصيد المحفظة والمعاملات</li>
+                        <li>جميع المعلومات الشخصية</li>
+                    </ul>
+                    
+                    <div class="confirmation-input">
+                        <label for="confirmDelete">اكتب "حذف الحساب" للتأكيد:</label>
+                        <input type="text" id="confirmDelete" placeholder="حذف الحساب">
+                    </div>
+                    
+                    <div class="delete-actions">
+                        <button class="btn btn-outline" id="cancelDelete">إلغاء</button>
+                        <button class="btn btn-danger" id="confirmDeleteBtn" disabled>
+                            <i class="fas fa-trash"></i>
+                            <span>حذف الحساب بشكل دائم</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/3amloon.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>
